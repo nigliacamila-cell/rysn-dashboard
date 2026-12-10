@@ -1,0 +1,898 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="pm.css">
+<div class="ry" id="ry">
+  <nav class="ry-side" aria-label="Sections">
+    <div class="ry-brand"><img src="/_blob/85ea937097926e35bbc65ac418b299df" alt="RYSN" width="64" height="64"></div>
+    <div class="ry-brand-sub">Body Renewal Duo launch</div>
+    <button class="ry-nav ry-nav-start" data-nav="start"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".8"/></svg>Start here</button>
+    <div class="ry-group">Performance</div>
+    <button class="ry-nav is-on" data-nav="overview"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Overview</button>
+    <button class="ry-nav" data-nav="weekly"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8 14h3"/></svg>Weekly summary</button>
+    <button class="ry-nav" data-nav="learnings"><svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg>Learnings</button>
+    <button class="ry-nav" data-nav="business"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/></svg>Business</button>
+    <button class="ry-nav" data-nav="sales"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>Sales</button>
+    <button class="ry-nav" data-nav="journey"><svg class="i" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/></svg>Customer journey</button>
+    <button class="ry-nav" data-nav="paid"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/></svg>Paid media</button>
+    <button class="ry-nav" data-nav="organic"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".7"/></svg>Organic social</button>
+    <button class="ry-nav" data-nav="email"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>Email</button>
+    <div class="ry-group">Monitoring</div>
+    <button class="ry-nav" data-nav="alerts"><svg class="i" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Alerts</button>
+    <button class="ry-nav" data-nav="clarity" hidden><svg class="i" viewBox="0 0 24 24"><path d="M5 4l13 6.5-5.5 1.8L10.7 18z"/></svg>Clarity</button>
+    <button class="ry-nav" data-nav="manual"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg>Manual data</button>
+    <button class="ry-nav ry-nav-custom" data-nav="layout"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Customize</button>
+    <div class="ry-side-foot">Read-only view of Shopify, Meta, ChatGPT Ads (Windsor) and Klaviyo. Times in Pacific time.</div>
+  </nav>
+
+  <main class="ry-main">
+    <div class="ry-top">
+      <div class="ry-chips" role="group" aria-label="Period">
+        <button class="ry-chip" data-mode="day">Day</button>
+        <button class="ry-chip" data-mode="week">Week</button>
+        <button class="ry-chip is-on" data-mode="month">Month</button>
+        <button class="ry-chip" data-mode="year">Year</button>
+        <button class="ry-chip" data-mode="custom">Custom</button>
+      </div>
+      <div class="ry-period">
+        <button class="ry-arrow" id="ry-prev" aria-label="Previous period">‹</button>
+        <div class="ry-plabel" data-draw="period-label">—</div>
+        <button class="ry-arrow" id="ry-next" aria-label="Next period">›</button>
+      </div>
+      <div class="ry-custom" id="ry-custom" hidden>
+        <input type="date" id="ry-from" aria-label="From" min="2026-09-01" max="2027-12-31">
+        <span>to</span>
+        <input type="date" id="ry-to" aria-label="To" min="2026-09-01" max="2027-12-31">
+      </div>
+      <label class="ry-compare">Compare with
+        <select class="dash-select" id="ry-cmp">
+          <option value="none">None</option>
+          <option value="prev">Previous period</option>
+          <option value="yoy" disabled>Same period last year (no data yet)</option>
+        </select>
+      </label>
+      <div class="ry-stage" data-draw="stage-stamp" title="Weeks since launch on Nov 18, 2026. Read every number for this stage.">—</div>
+    </div>
+
+    <!-- START HERE -->
+    <section class="ry-sec" id="start" hidden>
+      <div class="ry-head"><h2>Start here</h2><p>How the dashboard works and what needs a person.</p></div>
+
+      <div class="st-flow">
+        <div class="st-flow-col">
+          <div class="st-src"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>Shopify</div>
+          <div class="st-src"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></svg>Meta Ads</div>
+          <div class="st-src"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16v10H9l-5 4z"/></svg>ChatGPT Ads</div>
+          <div class="st-src"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>Klaviyo</div>
+          <div class="st-src"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/></svg>Instagram</div>
+        </div>
+        <div class="st-flow-arrow"><span>automatic</span></div>
+        <div class="st-flow-core"><img src="/_blob/85ea937097926e35bbc65ac418b299df" alt="" width="56" height="56"><b>This dashboard</b><span>Reads only. Changes nothing.</span></div>
+        <div class="st-flow-arrow back"><span>by hand</span></div>
+        <div class="st-flow-col">
+          <div class="st-src hand"><svg class="i" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Order classes</div>
+          <div class="st-src hand"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5v11"/></svg>Costs</div>
+          <div class="st-src hand"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7.5 8.5L12 4l4.5 4.5M5 17v3h14v-3"/></svg>Organic report</div>
+          <div class="st-src hand"><svg class="i" viewBox="0 0 24 24"><path d="M4 10v4h3l6 4V6L7 10z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg>Press, events</div>
+        </div>
+      </div>
+
+      <div class="ry-panel" id="start-month">
+        <div class="ry-phead"><h3>A month at a glance</h3>
+          <div class="st-who-legend"><span class="st-av c">C</span>Camila<span class="st-av r">R</span>Rosalyn</div></div>
+        <div class="st-line">
+          <div class="st-mark"><div class="st-dot weekly">Mon</div><b>Every Monday</b><span>Classify new orders</span><span class="st-av c">C</span></div>
+          <div class="st-mark"><div class="st-dot">2</div><b>Day 2</b><span>Upload organic report</span><span class="st-av c">C</span></div>
+          <div class="st-mark"><div class="st-dot auto">3</div><b>Day 3</b><span>Organic read appears</span><span class="st-av a">auto</span></div>
+          <div class="st-mark"><div class="st-dot">5</div><b>Day 5</b><span>Fixed monthly costs</span><span class="st-av r">R</span></div>
+          <div class="st-mark"><div class="st-dot any">+</div><b>Anytime</b><span>New cost, press, event</span><span class="st-av r">R</span><span class="st-av c">C</span></div>
+        </div>
+      </div>
+
+      <h3 class="st-h">Your jobs</h3>
+      <div class="st-tasks">
+        <div class="st-task">
+          <div class="st-task-top"><span class="st-ic"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span><span class="st-freq warn">Weekly</span><span class="st-av c">C</span></div>
+          <b>Classify orders</b>
+          <div class="st-pills"><span class="st-tag new">New</span><span class="st-tag known">Known</span><span class="st-tag test">Test</span></div>
+          <span class="st-sub">Each "To review" order in Sales</span>
+          <button class="ry-btn ghost sm" data-goto="sales" type="button">Go to Sales</button>
+        </div>
+        <div class="st-task">
+          <div class="st-task-top"><span class="st-ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5v11"/></svg></span><span class="st-freq info">Monthly + on change</span><span class="st-av r">R</span></div>
+          <b>Load costs</b>
+          <div class="st-pills"><span class="st-tag">Per unit</span><span class="st-tag">Per order</span><span class="st-tag">% fees</span><span class="st-tag">Fixed</span></div>
+          <span class="st-sub">Without them, no margin</span>
+          <button class="ry-btn ghost sm" data-goto="manual" type="button">Go to Costs</button>
+        </div>
+        <div class="st-task">
+          <div class="st-task-top"><span class="st-ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7.5 8.5L12 4l4.5 4.5M5 17v3h14v-3"/></svg></span><span class="st-freq warn">Monthly, day 2</span><span class="st-av c">C</span></div>
+          <b>Upload organic report</b>
+          <div class="st-path"><span>Business Suite</span><i></i><span>Insights</span><i></i><span>Content</span><i></i><span>Export CSV</span></div>
+          <span class="st-sub">2 files: Instagram + Facebook</span>
+          <button class="ry-btn ghost sm" data-goto="organic" type="button">Go to Organic</button>
+        </div>
+        <div class="st-task">
+          <div class="st-task-top"><span class="st-ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 10v4h3l6 4V6L7 10z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg></span><span class="st-freq neutral">When it happens</span><span class="st-av c">C</span></div>
+          <b>Log other touchpoints</b>
+          <div class="st-pills"><span class="st-tag">Press</span><span class="st-tag">Events</span><span class="st-tag">TikTok</span></div>
+          <span class="st-sub">Reach and clicks feed the journey</span>
+          <button class="ry-btn ghost sm" data-goto="manual" type="button">Go to Manual data</button>
+        </div>
+        <div class="st-task">
+          <div class="st-task-top"><span class="st-ic"><svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg></span><span class="st-freq warn">Weekly + when it happens</span><span class="st-av c">C</span></div>
+          <b>Log learnings and changes</b>
+          <div class="st-pills"><span class="st-tag">Hypothesis</span><span class="st-tag">Result</span><span class="st-tag">Decision</span><span class="st-tag">Change</span></div>
+          <span class="st-sub">Each concept's decision, and every budget, ad or wording change</span>
+          <button class="ry-btn ghost sm" data-goto="learnings" type="button">Go to Learnings</button>
+        </div>
+      </div>
+
+      <h3 class="st-h">How to read it</h3>
+      <div class="ry-panel st-mock-panel" id="start-howto">
+        <div class="st-mock">
+          <div class="st-mock-item"><span class="st-num">1</span><div class="st-fakechips"><span>Day</span><span>Week</span><span class="on">Month</span><span>Year</span></div><span class="st-cap">Pick the period</span></div>
+          <div class="st-mock-item"><span class="st-num">2</span><div class="st-fakesel">vs Previous period</div><span class="st-cap">Compare</span></div>
+          <div class="st-mock-item"><span class="st-num">3</span><div class="st-fakehelp">?</div><span class="st-cap">Hover: where it comes from</span></div>
+          <div class="st-mock-item"><span class="st-num">4</span><div class="st-fakehl"><mark class="ry-hl">highlighted</mark></div><span class="st-cap">What to remember</span></div>
+        </div>
+        <div class="st-route">
+          <button class="st-stop" data-goto="overview" type="button"><b>Overview</b><span>How are we doing?</span></button>
+          <i></i>
+          <button class="st-stop" data-goto="business" type="button"><b>Business</b><span>Are we making money?</span></button>
+          <i></i>
+          <button class="st-stop" data-goto="journey" type="button"><b>Journey</b><span>Where do we lose people?</span></button>
+          <i></i>
+          <button class="st-stop" data-goto="paid" type="button"><b>Channels</b><span>What works in each?</span></button>
+        </div>
+      </div>
+
+      <h3 class="st-h">Rules behind the numbers</h3>
+      <div class="st-rules">
+        <div><span class="st-ic"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span><b>Sales = Shopify only</b><span>Ad platforms compare, never add</span></div>
+        <div><span class="st-ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><b>Pacific time</b><span>Every date</span></div>
+        <div><span class="st-ic"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><b>Same dates</b><span>Funnel periods never mixed</span></div>
+        <div><span class="st-ic"><svg class="i" viewBox="0 0 24 24"><path d="M6 4h9l3 3v13H6z"/><path d="M9 11h6M9 15h6"/></svg></span><b>Read for the stage</b><span>Launch numbers vs our own curve</span></div>
+        <div><span class="st-ic"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><b>Read-only</b><span>No change without Camila's OK</span></div>
+      </div>
+    </section>
+
+    <!-- OVERVIEW -->
+    <section class="ry-sec" id="overview">
+      <div class="ry-head"><h2>Overview</h2><span class="ry-tz"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Pacific time, targets pro-rated to the period</span></div>
+
+      <div class="ry-panel ph-panel" id="phase-panel" data-draw="phase-curve" data-hide-key="phase"></div>
+
+      <div class="ry-hero" id="readout" data-source="readout">
+        <div class="ry-hero-top"><b>Camila's read</b><span data-draw="read-date">—</span>
+          <span class="ry-help" tabindex="0" role="button" aria-label="About this read">?<span class="ry-tip" role="tooltip"><b>Written by Camila.</b> Updated every Monday by the weekly summary, from Shopify, Meta, ChatGPT Ads and Klaviyo. Highlighted words are the ones to remember.</span></span></div>
+        <div class="ry-hero-grid">
+          <div><h3><svg class="i" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/></svg>What happened</h3><p data-draw="read-happened" data-source="readout" data-field="happened" data-row="0">—</p></div>
+          <div><h3><svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg>What we learned</h3><p data-draw="read-learned" data-source="readout" data-field="learned" data-row="0">—</p></div>
+          <div><h3><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>What we do next</h3><p data-draw="read-next" data-source="readout" data-field="next" data-row="0">—</p></div>
+        </div>
+      </div>
+
+      <div class="ry-kpis">
+        <div class="ry-kpi is-hero" id="card-orders">
+          <div class="ry-kpi-top"><span class="ry-ico"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span><span class="ry-lab">Orders</span>
+            <span class="ry-help" tabindex="0" role="button" aria-label="About orders">?<span class="ry-tip" role="tooltip"><b>Shopify orders</b> in the period, without the ones marked Test/internal. During launch there is no fixed target: we are building our own baseline.</span></span></div>
+          <div class="ry-num" data-draw="k-orders" data-source="kpis" data-field="orders" data-row="0">—</div>
+          <div class="ry-meter" data-draw="m-orders"></div>
+        </div>
+        <div class="ry-kpi" id="card-revenue">
+          <div class="ry-kpi-top"><span class="ry-ico"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M16.5 7.5C16 5.8 14.3 5 12 5s-4.5 1.1-4.5 3.2c0 4.6 9 2.4 9 7 0 2.1-2 3.3-4.5 3.3s-4.4-1.1-4.7-2.9"/></svg></span><span class="ry-lab">Revenue</span>
+            <span class="ry-help" tabindex="0" role="button" aria-label="About revenue">?<span class="ry-tip" role="tooltip"><b>Shopify order totals</b> in USD, without Test/internal orders. Ad platforms' reported purchases are never added here.</span></span></div>
+          <div class="ry-num" data-draw="k-revenue" data-source="kpis" data-field="revenue" data-row="0">—</div>
+          <div class="ry-meter" data-draw="m-revenue"></div>
+        </div>
+        <div class="ry-kpi" id="card-cpa">
+          <div class="ry-kpi-top"><span class="ry-ico"><svg class="i" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M19 8v6M16 11h6"/></svg></span><span class="ry-lab">Cost per new customer</span>
+            <span class="ry-help" tabindex="0" role="button" aria-label="About cost per new customer">?<span class="ry-tip" role="tooltip"><b>Blended:</b> Meta + ChatGPT spend ÷ orders classified New in Sales. During launch it is high while ads learn; we set our own target after week 8.</span></span></div>
+          <div class="ry-num" data-draw="k-cpa" data-source="kpis" data-field="blended_cpa" data-row="0">—</div>
+          <div class="ry-meter" data-draw="m-cpa"></div>
+        </div>
+        <div class="ry-kpi" id="card-return">
+          <div class="ry-kpi-top"><span class="ry-ico"><svg class="i" viewBox="0 0 24 24"><path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/></svg></span><span class="ry-lab">Total return</span>
+            <span class="ry-help" tabindex="0" role="button" aria-label="About total return">?<span class="ry-tip" role="tooltip"><b>Shopify sales ÷ total ad spend</b> (Meta + ChatGPT). 1.0× means sales equal spend.</span></span></div>
+          <div class="ry-num" data-draw="k-return" data-source="kpis" data-field="total_return" data-row="0">—</div>
+          <div class="ry-meter" data-draw="m-return"></div>
+        </div>
+      </div>
+      <div class="ry-kpis sm">
+        <div class="ry-kpi" id="card-conv">
+          <div class="ry-kpi-top"><span class="ry-ico"><svg class="i" viewBox="0 0 24 24"><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/><path d="M19 5L5 19"/></svg></span><span class="ry-lab">Site conversion</span>
+            <span class="ry-help" tabindex="0" role="button" aria-label="About site conversion">?<span class="ry-tip" role="tooltip"><b>Orders ÷ page views</b> from the Meta pixel (Webflow + Shopify). Page views, not sessions, so it reads a bit low.</span></span></div>
+          <div class="ry-num" data-draw="k-conv" data-source="kpis" data-field="site_conversion" data-row="0">—</div>
+          <div class="ry-meter" data-draw="m-conv"></div>
+        </div>
+        <div class="ry-kpi" id="card-visits">
+          <div class="ry-kpi-top"><span class="ry-ico"><svg class="i" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="ry-lab">Visits</span>
+            <span class="ry-help" tabindex="0" role="button" aria-label="About visits">?<span class="ry-tip" role="tooltip"><b>PageView events</b> from pixel 1278357184403368. Meta keeps 28 days of these, so older periods show partial visits.</span></span></div>
+          <div class="ry-num" data-draw="k-visits" data-source="kpis" data-field="visits" data-row="0">—</div>
+          <div class="ry-meter" data-draw="m-visits"></div>
+        </div>
+        <div class="ry-kpi" id="card-spend">
+          <div class="ry-kpi-top"><span class="ry-ico"><svg class="i" viewBox="0 0 24 24"><path d="M3 10v4h3l8 5V5L6 10H3z"/><path d="M17.5 9a4.5 4.5 0 0 1 0 6"/></svg></span><span class="ry-lab">Ad spend</span>
+            <span class="ry-help" tabindex="0" role="button" aria-label="About ad spend">?<span class="ry-tip" role="tooltip"><b>Meta</b> (account 1773048170400089) + <b>ChatGPT Ads</b> (Windsor, account 2540). Budget: $1,000 a month.</span></span></div>
+          <div class="ry-num" data-draw="k-spend" data-source="kpis" data-field="spend" data-row="0">—</div>
+          <div class="ry-meter" data-draw="m-spend"></div>
+        </div>
+      </div>
+
+      <div class="ry-kpis sm ry-trust" data-hide-key="trust">
+        <div class="ry-kpi" id="card-reviews">
+          <div class="ry-kpi-top"><span class="ry-ico"><svg class="i" viewBox="0 0 24 24"><path d="M12 4l2.4 5 5.6.8-4 3.9.9 5.6-4.9-2.6-4.9 2.6.9-5.6-4-3.9 5.6-.8z"/></svg></span><span class="ry-lab">Reviews</span>
+            <span class="ry-help" tabindex="0" role="button" aria-label="About reviews">?<span class="ry-tip" role="tooltip"><b>Judge.me reviews</b> across active products, all time. At launch, the cheapest way to close the trust gap on a $129 purchase.</span></span></div>
+          <div class="ry-num" data-draw="k-reviews" data-source="trust" data-field="reviews_total" data-row="0">—</div>
+          <div class="ry-mline" data-draw="k-reviews-sub"></div>
+        </div>
+        <div class="ry-kpi" id="card-subs">
+          <div class="ry-kpi-top"><span class="ry-ico"><svg class="i" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></span><span class="ry-lab">Subscription orders</span>
+            <span class="ry-help" tabindex="0" role="button" aria-label="About subscriptions">?<span class="ry-tip" role="tooltip"><b>Shopify orders</b> in these dates bought on the every-2-months plan (15% off), without Test/internal. Read from each order, since the connector can't open subscription contracts.</span></span></div>
+          <div class="ry-num" data-draw="k-subs" data-source="trust" data-field="subs_period" data-row="0">—</div>
+          <div class="ry-mline" data-draw="k-subs-sub"></div>
+        </div>
+        <div class="ry-kpi" id="card-repeat">
+          <div class="ry-kpi-top"><span class="ry-ico"><svg class="i" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5l2 2-2 2M20 6.5h-4"/></svg></span><span class="ry-lab">Repeat orders</span>
+            <span class="ry-help" tabindex="0" role="button" aria-label="About repeat orders">?<span class="ry-tip" role="tooltip"><b>Orders in these dates</b> that are the customer's second order or later, per Shopify. The Duo is a course of treatment, so this is where the business model shows.</span></span></div>
+          <div class="ry-num" data-draw="k-repeat" data-source="trust" data-field="repeat_period" data-row="0">—</div>
+          <div class="ry-mline" data-draw="k-repeat-sub"></div>
+        </div>
+      </div>
+
+      <div class="ry-grid2">
+        <div class="ry-panel" id="daily-panel">
+          <div class="ry-phead"><h3>Daily evolution</h3>
+            <span class="ry-help" tabindex="0" role="button" aria-label="About this chart">?<span class="ry-tip" role="tooltip"><b>Bars:</b> Shopify sales per day. <b>Line:</b> Meta + ChatGPT spend per day. Point at a day for the split.</span></span>
+            <div class="ry-legend"><span><i style="background:#2F4C81"></i>Sales</span><span><i style="background:#9C8FCC"></i>Ad spend</span></div></div>
+          <div class="ry-chart" data-draw="daily-chart" data-source="daily changes_view">—</div>
+          <div class="ry-mks" data-draw="daily-marks" data-source="changes_view"></div>
+        </div>
+        <div class="ry-stack">
+          <div class="ry-panel" id="spend-split">
+            <div class="ry-phead"><h3>Where the money went</h3>
+              <span class="ry-help" tabindex="0" role="button" aria-label="About spend split">?<span class="ry-tip" role="tooltip">Ad spend by channel in the period, with each channel's share and its cost per click.</span></span></div>
+            <div class="ry-hbars" data-draw="spend-split" data-source="channels">—</div>
+          </div>
+          <div class="ry-panel" id="who-bought">
+            <div class="ry-phead"><h3>Who bought</h3>
+              <span class="ry-help" tabindex="0" role="button" aria-label="About who bought">?<span class="ry-tip" role="tooltip">Orders by the classification saved in Sales. <b>New</b> = no link to the brand; <b>Known</b> = friends, founders' codes; <b>To review</b> = not classified yet.</span></span></div>
+            <div class="ry-hbars" data-draw="who-bought" data-source="orders_view">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ry-panel ry-mt" id="journey-snap" data-hide-key="journey-snap">
+        <div class="ry-phead"><h3>Customer journey at a glance</h3>
+          <span class="ry-help" tabindex="0" role="button" aria-label="About the journey">?<span class="ry-tip" role="tooltip">From first ad view to purchase, same dates for every step. The highlighted step is where we lose the most people. Open the full journey for the breakdown by channel.</span></span>
+          <button class="ry-btn ghost sm" data-goto="journey" style="margin-left:auto">Open customer journey</button></div>
+        <div class="ry-jstrip" data-draw="journey-strip" data-source="journey">—</div>
+      </div>
+
+      <div class="ry-panel" id="biz-snap">
+        <div class="ry-phead"><h3>Is the business making money?</h3>
+          <span class="ry-help" tabindex="0" role="button" aria-label="About margin">?<span class="ry-tip" role="tooltip">Uses the product, shipping, fee and fixed costs loaded in Manual data. Without them the page can't tell margin.</span></span>
+          <button class="ry-btn ghost sm" data-goto="business" style="margin-left:auto">Open business view</button></div>
+        <div data-draw="biz-snap" data-source="business">—</div>
+      </div>
+    </section>
+
+    <!-- WEEKLY -->
+    <section class="ry-sec" id="weekly" hidden>
+      <div class="ry-head"><h2>Weekly summary</h2><p>Last week, Monday to Sunday.</p>
+        <label class="ry-compare">Week <select class="dash-select" data-draw="wk-pick" data-source="weekly" aria-label="Week"></select></label>
+        <div class="ry-srcs"><span class="ry-tagx known">Every Monday, 9:00 Pacific time</span><span class="ry-src s">Shopify</span><span class="ry-src m">Meta</span><span class="ry-src g">ChatGPT Ads</span><span class="ry-src k">Klaviyo</span></div></div>
+
+      <div class="ry-hero or-hero" data-draw="wk-hero" data-source="weekly">—</div>
+      <div class="or-cols wk-learn" data-draw="wk-learn" data-source="weekly"></div>
+      <div class="wk-kpis" data-draw="wk-kpis" data-source="weekly"></div>
+      <div class="or-cols wk-colsbox" data-draw="wk-cols" data-source="weekly"></div>
+
+      <div class="ry-grid2">
+        <div class="ry-panel" id="wk-copy-panel">
+          <div class="ry-phead"><h3>For Rosalyn</h3><span class="ry-pill ink">Ready to copy</span></div>
+          <p class="ry-note plain">Screenshots for Rosalyn come from this section only: every number here sits next to its stage read. Other sections show numbers without that context.</p>
+          <div data-draw="wk-copy" data-source="weekly"></div>
+        </div>
+        <div class="ry-panel" id="wk-trend-panel">
+          <div class="ry-phead"><h3>Week by week</h3>
+            <span class="ry-help" tabindex="0" role="button" aria-label="About week by week">?<span class="ry-tip" role="tooltip">Shopify revenue of each week, without Test/internal orders, as saved in that week's summary. Click a column to open that week.</span></span></div>
+          <div data-draw="wk-trend" data-source="weekly"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEARNINGS -->
+    <section class="ry-sec" id="learnings" hidden>
+      <div class="ry-head"><h2>Learnings</h2><p>What each creative angle taught us: hypothesis, test, result, decision.</p><div class="ry-srcs"><span class="ry-src m">Meta</span><span class="ry-src g">ChatGPT Ads</span><span class="ry-src s">Judge.me</span><span class="ry-tagx known">Hypotheses and decisions: written here by Camila</span></div></div>
+
+      <div class="ry-hero" id="ln-hero" data-source="angle_compare">
+        <div class="ry-hero-top"><b>Problem-first vs product-first</b>
+          <span class="ry-help" tabindex="0" role="button" aria-label="About this read">?<span class="ry-tip" role="tooltip"><b>Since launch.</b> Every concept's impressions and clicks grouped by its angle. An angle needs 1,000 impressions on a channel before we compare it.</span></span></div>
+        <p class="ln-take" data-draw="ln-takeaway">—</p>
+      </div>
+
+      <div class="ry-panel" id="ln-angles-panel">
+        <div class="ry-phead"><h3>Click rate by angle, since launch</h3>
+          <span class="ry-help" tabindex="0" role="button" aria-label="About angles">?<span class="ry-tip" role="tooltip">CTR = clicks ÷ impressions (Meta: link clicks). Change a concept's angle in the form below and this table regroups.</span></span></div>
+        <div class="ry-tbl-wrap"><table data-source="angle_compare" data-row-key="key">
+          <thead><tr><th data-field="channel">Channel</th><th data-field="angle">Angle</th><th data-field="concepts">Concepts</th><th class="n" data-field="impressions">Impr.</th><th class="n" data-field="ctr">CTR</th><th data-field="readable">Read</th></tr></thead>
+          <tbody data-draw="ln-angles"></tbody></table></div>
+      </div>
+
+      <div class="ln-bar">
+        <h3>Concepts</h3>
+        <div class="ry-chips" role="group" aria-label="Dates for the numbers"><button class="ry-chip ln-win is-on" data-win="l" type="button">Since launch</button><button class="ry-chip ln-win" data-win="p" type="button">Picked dates</button></div>
+        <span class="ry-lab" data-draw="ln-window">—</span>
+      </div>
+      <div class="ln-cards" data-draw="ln-cards" data-source="concept_perf concepts">—</div>
+
+      <div class="ry-panel" id="ln-form-panel">
+        <div class="ry-phead"><h3>Write a concept</h3>
+          <label class="ry-compare" style="margin-left:auto">Concept <select class="dash-select" data-draw="ln-pick" data-source="concepts" aria-label="Concept to edit"></select></label>
+          <button class="ry-btn ghost sm" id="concept-new" type="button">New</button></div>
+        <form class="ry-form ln-form" id="concept-form">
+          <input type="hidden" name="concept_id" value="">
+          <label>Name<input name="name" required maxlength="40" placeholder="e.g. Moisture"></label>
+          <label>Ad name words<input name="match" maxlength="120" placeholder="moisture, hydration"></label>
+          <label>Angle<select class="ry-in" name="angle"><option>User problem</option><option>Product</option><option>Aspiration</option><option>Proof</option><option>Founder story</option><option>Offer</option></select></label>
+          <label>Channels<input name="channels" maxlength="60" placeholder="Meta, ChatGPT"></label>
+          <label>Decision<select class="ry-in" name="decision"><option>Open</option><option>Too early</option><option>Keep</option><option>Scale</option><option>Iterate</option><option>Fix</option><option>Replace</option><option>Stop</option></select></label>
+          <label class="full">Hypothesis<textarea class="ry-in" name="hypothesis" rows="2" maxlength="400" placeholder="We believe… because…"></textarea></label>
+          <label class="full">Test<textarea class="ry-in" name="test" rows="2" maxlength="300" placeholder="Which ads, where, with what budget"></textarea></label>
+          <label class="full">Result<textarea class="ry-in" name="result" rows="2" maxlength="400" placeholder="What the numbers and comments say"></textarea></label>
+          <label class="full">Next<textarea class="ry-in" name="next" rows="2" maxlength="300" placeholder="What we do with it"></textarea></label>
+          <div class="ln-actions"><button class="ry-btn" id="concept-save-new" type="submit">Add concept</button><button class="ry-btn" id="concept-save-edit" type="submit" hidden>Save changes</button><button class="ry-btn ghost" id="concept-remove" type="button" hidden>Remove concept</button><button class="ry-btn ghost" id="concept-remove-confirm" type="button" hidden>Click to confirm removal</button></div>
+        </form>
+        <p class="ry-note" id="concept-saved" hidden>Saved. The card above shows it now.</p>
+        <p class="ry-err" id="concept-unsaved" hidden>That wasn't saved. Only editors of this page can save.</p>
+        <p class="ry-lab">Ads join a concept when their name contains one of its words, on Meta and ChatGPT. New concept, new ad name: add the word here.</p>
+      </div>
+
+      <div class="ry-grid2">
+        <div class="ry-panel" id="changes-panel">
+          <div class="ry-phead"><h3>What we changed and when</h3>
+            <span class="ry-help" tabindex="0" role="button" aria-label="About changes">?<span class="ry-tip" role="tooltip">Each change gets a numbered marker on the Overview's daily chart, so a jump in two months still has its reason next to it. Reviews mark the chart on their own.</span></span></div>
+          <form class="ry-form" id="change-form">
+            <label>Date<input name="date" type="date" required min="2026-09-01" max="2027-12-31"></label>
+            <label>Channel<select class="ry-in" name="channel"><option>Meta</option><option>ChatGPT</option><option>Email</option><option>Site</option><option>Organic</option><option>Business</option><option>External</option></select></label>
+            <label>Type<select class="ry-in" name="type"><option>Budget</option><option>New ads</option><option>Paused ads</option><option>Wording</option><option>Offer</option><option>Tracking</option><option>Launch</option><option>Event</option></select></label>
+            <label class="wide">What changed<input name="title" required maxlength="80" placeholder="e.g. Meta budget to $33/day"></label>
+            <label class="wide">Detail<input name="detail" maxlength="200" placeholder="Optional"></label>
+            <div><button class="ry-btn" type="submit">Log change</button></div>
+          </form>
+          <p class="ry-err" id="change-unsaved" hidden>That wasn't saved. Only editors of this page can save.</p>
+          <div class="ry-tbl-wrap"><table data-source="changes" data-row-key="id">
+            <thead><tr><th data-field="date">Date</th><th data-field="channel">Channel</th><th data-field="type">Type</th><th data-field="title">What changed</th><th data-field="detail">Detail</th><th></th></tr></thead>
+            <tbody data-draw="ch-body"></tbody></table></div>
+        </div>
+        <div class="ry-panel" id="reviews-panel">
+          <div class="ry-phead"><h3>What customers say</h3>
+            <span class="ry-help" tabindex="0" role="button" aria-label="About reviews">?<span class="ry-tip" role="tooltip">Judge.me reviews on Shopify. Their words are raw material for hooks: read them before each deck.</span></span></div>
+          <div class="rv-sum" data-draw="rv-sum" data-source="trust">—</div>
+          <div class="rv-list" data-draw="rv-list" data-source="reviews"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUSINESS -->
+    <section class="ry-sec" id="business" hidden>
+      <div class="ry-head"><h2>Business</h2><p>Money in, costs out, what's left.</p><div class="ry-srcs"><span class="ry-src s">Shopify</span><span class="ry-src m">Meta</span><span class="ry-src g">ChatGPT Ads</span><span class="ry-src h">Manual costs</span></div></div>
+      <div data-draw="biz-empty"></div>
+      <div class="ry-kpis">
+        <div class="ry-kpi is-hero"><div class="ry-kpi-top"><span class="ry-ico"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M16.5 7.5C16 5.8 14.3 5 12 5s-4.5 1.1-4.5 3.2c0 4.6 9 2.4 9 7 0 2.1-2 3.3-4.5 3.3s-4.4-1.1-4.7-2.9"/></svg></span><span class="ry-lab">Net result</span>
+          <span class="ry-help" tabindex="0" role="button" aria-label="About net result">?<span class="ry-tip" role="tooltip"><b>Revenue − product costs − per-order costs − fees − ad spend − fixed costs</b> (monthly fixed costs pro-rated to the period).</span></span></div>
+          <div class="ry-num" data-draw="b-net" data-source="business" data-field="net" data-row="0">—</div><div class="ry-meter" data-draw="bm-net"></div></div>
+        <div class="ry-kpi"><div class="ry-kpi-top"><span class="ry-ico"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span><span class="ry-lab">Gross profit</span>
+          <span class="ry-help" tabindex="0" role="button" aria-label="About gross profit">?<span class="ry-tip" role="tooltip"><b>Revenue − product costs − per-order costs − payment fees.</b> What each sale leaves before marketing and fixed costs.</span></span></div>
+          <div class="ry-num" data-draw="b-gross" data-source="business" data-field="gross_profit" data-row="0">—</div><div class="ry-meter" data-draw="bm-gross"></div></div>
+        <div class="ry-kpi"><div class="ry-kpi-top"><span class="ry-ico"><svg class="i" viewBox="0 0 24 24"><path d="M3 10v4h3l8 5V5L6 10H3z"/><path d="M17.5 9a4.5 4.5 0 0 1 0 6"/></svg></span><span class="ry-lab">After ads</span>
+          <span class="ry-help" tabindex="0" role="button" aria-label="About contribution after ads">?<span class="ry-tip" role="tooltip"><b>Gross profit − ad spend.</b> Positive means ads pay for themselves on the first order.</span></span></div>
+          <div class="ry-num" data-draw="b-contrib" data-source="business" data-field="contribution" data-row="0">—</div><div class="ry-meter" data-draw="bm-contrib"></div></div>
+        <div class="ry-kpi"><div class="ry-kpi-top"><span class="ry-ico"><svg class="i" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M19 8v6M16 11h6"/></svg></span><span class="ry-lab">Break-even cost per customer</span>
+          <span class="ry-help" tabindex="0" role="button" aria-label="About break-even cost">?<span class="ry-tip" role="tooltip"><b>Gross profit per order.</b> The most we can pay to get a new customer on her first order without losing money. Subscriptions (every 2 months, 15% off) add value later.</span></span></div>
+          <div class="ry-num" data-draw="b-becpa" data-source="business" data-field="be_cpa" data-row="0">—</div><div class="ry-meter" data-draw="bm-becpa"></div></div>
+      </div>
+      <div class="ry-grid2">
+        <div class="ry-panel" id="waterfall-panel">
+          <div class="ry-phead"><h3>From revenue to net</h3>
+            <span class="ry-help" tabindex="0" role="button" aria-label="About this chart">?<span class="ry-tip" role="tooltip">Each bar takes away one kind of cost. Cobalt is money in, lavender is costs, the last bar is what's left.</span></span></div>
+          <div class="ry-chart ry-wf" data-draw="waterfall" data-source="waterfall">—</div>
+        </div>
+        <div class="ry-stack">
+          <div class="ry-panel" id="pace-panel" data-hide-key="pace">
+            <div class="ry-phead"><h3>Toward $100k in 2027</h3>
+              <span class="ry-help" tabindex="0" role="button" aria-label="About pace">?<span class="ry-tip" role="tooltip">Revenue in the period, annualised (÷ days × 365), against Rosalyn's $100k goal. Gross margin and break-even ROAS come from the loaded costs.</span></span></div>
+            <div data-draw="pace" data-source="business">—</div>
+          </div>
+          <div class="ry-panel" id="costs-in-use">
+            <div class="ry-phead"><h3>Costs in use</h3><button class="ry-btn ghost sm" data-goto="manual" style="margin-left:auto">Edit costs</button></div>
+            <div class="ry-tbl-wrap"><table data-source="costs" data-row-key="id">
+              <thead><tr><th data-field="name">Cost</th><th data-field="kind">Type</th><th class="n" data-field="amount">Amount</th></tr></thead>
+              <tbody data-draw="costs-use"></tbody></table></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SALES -->
+    <section class="ry-sec" id="sales" hidden>
+      <div class="ry-head"><h2>Sales</h2><p>Every order, and who it came from.</p><div class="ry-srcs"><span class="ry-src s">Shopify</span><span class="ry-tagx new">New</span><span class="ry-tagx known">Known: codes RYSNSKINCARE20, RYSNFounders25</span><span class="ry-tagx test">Test/internal: left out</span></div></div>
+      <div class="ry-kpis">
+        <div class="ry-kpi is-hero"><div class="ry-kpi-top"><span class="ry-ico"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span><span class="ry-lab">Orders</span></div><div class="ry-num" data-draw="s-orders" data-source="kpis" data-field="orders" data-row="0">—</div></div>
+        <div class="ry-kpi"><div class="ry-kpi-top"><span class="ry-ico"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M16.5 7.5C16 5.8 14.3 5 12 5s-4.5 1.1-4.5 3.2c0 4.6 9 2.4 9 7 0 2.1-2 3.3-4.5 3.3s-4.4-1.1-4.7-2.9"/></svg></span><span class="ry-lab">Revenue</span></div><div class="ry-num" data-draw="s-revenue" data-source="kpis" data-field="revenue" data-row="0">—</div></div>
+        <div class="ry-kpi"><div class="ry-kpi-top"><span class="ry-ico"><svg class="i" viewBox="0 0 24 24"><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/><path d="M19 5L5 19"/></svg></span><span class="ry-lab">Average order</span>
+          <span class="ry-help" tabindex="0" role="button" aria-label="About average order">?<span class="ry-tip" role="tooltip">Revenue ÷ orders. List price of the Duo is $129; codes bring it down.</span></span></div><div class="ry-num" data-draw="s-aov" data-source="kpis" data-field="aov" data-row="0">—</div></div>
+        <div class="ry-kpi"><div class="ry-kpi-top"><span class="ry-ico"><svg class="i" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M19 8v6M16 11h6"/></svg></span><span class="ry-lab">New customers</span></div><div class="ry-num" data-draw="s-new" data-source="kpis" data-field="new_customers" data-row="0">—</div><div class="ry-mline" data-draw="s-new-sub"></div></div>
+      </div>
+      <div data-draw="ship-alert"></div>
+      <div class="ry-panel" id="orders-panel">
+        <div class="ry-phead"><h3>Orders</h3><span class="ry-help" tabindex="0" role="button" aria-label="About orders table">?<span class="ry-tip" role="tooltip">Changing a classification saves it for everyone who opens this page. <b>Overdue</b> = not shipped 3 days after the order. <b>Origin</b> = the UTM source Shopify received with the order. Today the site (Webflow) doesn't pass UTMs to the Shopify checkout, so orders read <b>No UTM</b>, with a hint when Meta reported a purchase that day. <b>Subscription</b> = bought on the every-2-months plan.</span></span></div>
+        <p class="ry-err" id="class-unsaved" hidden>That classification wasn't saved. Only editors of this page can change it.</p>
+        <div class="ry-tbl-wrap">
+          <table data-source="orders_view" data-row-key="order">
+            <thead><tr><th data-field="date">Date</th><th data-field="order">Order</th><th data-field="customer">Customer</th><th class="n" data-field="total">Total</th><th data-field="code">Code</th><th data-field="class">Classification</th><th data-field="shipping">Shipping</th><th data-field="origin">Origin</th></tr></thead>
+            <tbody data-draw="orders-body"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="ry-panel" id="checkouts-panel">
+        <div class="ry-phead"><h3>Abandoned checkouts</h3><span class="ry-pill info" data-draw="co-summary">—</span>
+          <span class="ry-help" tabindex="0" role="button" aria-label="About checkouts">?<span class="ry-tip" role="tooltip">Shopify abandoned checkouts. Two records with the same value less than 10 seconds apart are one attempt.</span></span></div>
+        <div class="ry-tbl-wrap">
+          <table data-source="checkouts_view" data-row-key="id">
+            <thead><tr><th data-field="date">Date</th><th data-field="time">Time</th><th class="n" data-field="total">Value</th><th data-field="dup">Note</th></tr></thead>
+            <tbody data-draw="co-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOURNEY -->
+    <section class="ry-sec" id="journey" hidden>
+      <div class="ry-head"><h2>Customer journey</h2><p>From first view to purchase, same dates every step.</p><div class="ry-srcs"><span class="ry-src m">Meta + pixel</span><span class="ry-src g">ChatGPT Ads</span><span class="ry-src h">Organic</span><span class="ry-src s">Shopify</span><span class="ry-src k">Klaviyo</span></div></div>
+      <div data-draw="journey-window"></div>
+      <div class="ry-grid2">
+        <div class="ry-panel" id="journey-panel">
+          <div class="ry-phead"><h3>From first view to purchase</h3>
+            <span class="ry-help" tabindex="0" role="button" aria-label="About the journey">?<span class="ry-tip" role="tooltip"><b>Seen:</b> ad impressions + organic reach (manual). <b>Clicked:</b> link clicks. <b>Visited, viewed, added to cart:</b> Meta pixel. <b>Checkout, bought:</b> Shopify. Bars use a log scale so small steps stay visible; the numbers are exact.</span></span>
+            <div class="ry-legend"><span><i style="background:#2F4C81"></i>Meta</span><span><i style="background:#9C8FCC"></i>ChatGPT</span><span><i style="background:#6B7488"></i>Organic &amp; other</span><span><i style="background:#1C2536"></i>Site &amp; store</span></div></div>
+          <div class="ry-journey" data-draw="journey" data-source="journey">—</div>
+        </div>
+        <div class="ry-stack">
+          <div class="ry-panel" id="leaks-panel">
+            <div class="ry-phead"><h3>Where we lose people</h3></div>
+            <div class="ry-leaks">
+              <p class="ry-leak" data-leak="Clicked" hidden><b>Seen → clicked.</b> People see the ads but few click. Test hooks and first frames; Moisture is the angle that earns clicks on both channels.</p>
+              <p class="ry-leak" data-leak="Visited" hidden><b>Clicked → visited.</b> Clicks don't all become page loads. Check mobile landing speed and that every ad link carries its UTMs.</p>
+              <p class="ry-leak" data-leak="Viewed the Duo" hidden><b>Visited → viewed the Duo.</b> Visitors don't open the product page. Make the Body Renewal Duo the first thing they see from every ad.</p>
+              <p class="ry-leak" data-leak="Added to cart" hidden><b>Viewed → added to cart.</b> The trust gap: one review, a new brand and a considered $129 purchase. Reviews are today's cheapest lever.</p>
+              <p class="ry-leak" data-leak="Started checkout" hidden><b>Cart → checkout.</b> Carts don't reach checkout. Check the Webflow + Smootify hand-off to Shopify and shipping clarity.</p>
+              <p class="ry-leak" data-leak="Bought" hidden><b>Checkout → bought.</b> Checkouts are abandoned. The Checkout Abandonment flow is live; check it fires for every attempt.</p>
+              <div data-draw="leak-pick"></div>
+            </div>
+          </div>
+          <div class="ry-panel" id="after-panel">
+            <div class="ry-phead"><h3>After the first touch</h3>
+              <span class="ry-help" tabindex="0" role="button" aria-label="About retention">?<span class="ry-tip" role="tooltip"><b>Joined the list:</b> Klaviyo "Subscribed to Email Marketing". <b>Bought again:</b> Shopify orders from returning customers. <b>Recovered by email:</b> orders Klaviyo attributes to flows.</span></span></div>
+            <div class="ry-hbars" data-draw="after" data-source="journey_after">—</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAID -->
+    <section class="ry-sec" id="paid" hidden>
+      <div class="ry-head"><h2>Paid media</h2><p>All channels together, then Meta and ChatGPT one by one.</p><div class="ry-srcs"><span class="ry-src m">Meta</span><span class="ry-src g">ChatGPT Ads</span><span class="ry-tagx test">Platform purchases: compare only</span></div></div>
+      <div class="pm-tabs" role="tablist" aria-label="Channel">
+        <button class="pm-tab is-on" type="button" role="tab" aria-selected="true" data-pm="all">All channels</button>
+        <button class="pm-tab" type="button" role="tab" aria-selected="false" data-pm="meta">Meta Ads</button>
+        <button class="pm-tab" type="button" role="tab" aria-selected="false" data-pm="gpt">ChatGPT Ads</button>
+      </div>
+
+      <div data-pm-pane="all" id="pm-all">
+      <div class="ry-panel" id="channels-panel">
+              <div class="ry-phead"><h3>Channels</h3>
+                <span class="ry-help" tabindex="0" role="button" aria-label="About channels">?<span class="ry-tip" role="tooltip">Meta and ChatGPT for the same dates. During launch, compare each channel with its own previous weeks.</span></span></div>
+              <div class="ry-tbl-wrap">
+                <table data-source="channels" data-row-key="metric">
+                  <thead><tr><th data-field="metric">Metric</th><th class="n" data-field="meta">Meta</th><th class="n" data-field="chatgpt">ChatGPT</th></tr></thead>
+                  <tbody data-draw="channels-body"></tbody>
+                </table>
+              </div>
+            </div>
+        <div class="ry-two">
+      <div class="ry-panel" id="since-launch">
+                <div class="ry-phead"><h3>Since launch, to Nov 30</h3><span class="ry-pill neutral">Manual</span>
+                  <span class="ry-help" tabindex="0" role="button" aria-label="About since launch">?<span class="ry-tip" role="tooltip">Loaded by hand from the platforms before the connectors carried this history. Meta clicks and CTR are link clicks. Black Friday pushed Meta CPMs to $130–$310 after a $16 first day.</span></span></div>
+                <div class="ry-tbl-wrap">
+                  <table data-source="manual" data-row-key="id">
+                    <thead><tr><th data-field="channel">Channel</th><th class="n" data-field="spend">Spend</th><th class="n" data-field="impressions">Impr.</th><th class="n" data-field="clicks">Clicks</th><th class="n" data-field="ctr">CTR</th><th class="n" data-field="cpc">CPC</th></tr></thead>
+                    <tbody data-draw="manual-body"></tbody>
+                  </table>
+                </div>
+              </div>
+        </div>
+      </div>
+
+      <div data-pm-pane="meta" id="pm-meta" hidden>
+        <h3 class="pm-sub">Report</h3>
+        <div class="ry-two">
+      <div class="ry-panel" id="meta-creatives">
+                <div class="ry-phead"><h3>Meta creatives</h3><span class="ry-help" tabindex="0" role="button" aria-label="About Meta creatives">?<span class="ry-tip" role="tooltip">Ranked by spend. CTR and CPC use link clicks. <b>Approach</b> uses "firmness"; the claim is "sagging" (Master Messaging Framework Rev2).</span></span></div>
+                <div class="ry-tbl-wrap">
+                  <table data-source="meta_creatives" data-row-key="ad">
+                    <thead><tr><th data-field="ad">Ad</th><th class="n" data-field="spend">Spend</th><th class="n" data-field="ctr_link">CTR link</th><th class="n" data-field="cpc">CPC</th><th class="n" data-field="lpv">LPV</th><th class="n" data-field="atc">ATC</th><th class="n" data-field="purchases">Purch.</th></tr></thead>
+                    <tbody data-draw="meta-cr-body"></tbody>
+                  </table>
+                </div>
+              </div>
+      <div class="ry-panel" id="learning-panel">
+                <div class="ry-phead"><h3>Meta learning status</h3></div>
+                <div data-draw="learning" data-source="meta_adset">—</div>
+              </div>
+        </div>
+        <h3 class="pm-sub">Audience and placement</h3>
+        <div class="ry-panel" id="maud-head">
+          <div class="pm-pick"><label for="maud-pick-sel">Show</label><select class="dash-select" id="maud-pick-sel" data-draw="maud-pick" data-source="meta_aud" aria-label="Meta ad"></select></div>
+          <p class="ry-lab">Every table below is for <b data-draw="maud-scope">—</b>, in the period picked at the top. Choose one ad to see who it reaches and who clicks it.</p>
+          <p class="pm-insight" data-draw="maud-insight">—</p>
+        </div>
+        <div class="pm-grid">
+          <div class="ry-panel" id="maud-agegender-panel">
+            <div class="ry-phead"><h3>Age and gender</h3><span class="ry-help" tabindex="0" role="button" aria-label="About age and gender">?<span class="ry-tip" role="tooltip">Meta age and gender breakdown. Grey rows have fewer than 100 impressions: too few to compare.</span></span></div>
+            <div class="ry-tbl-wrap">
+              <table data-source="meta_aud" data-row-key="id">
+                <thead><tr><th data-field="segment">Age and gender</th><th class="n" data-field="impressions">Impr.</th><th class="n" data-field="spend">Spend</th><th class="n" data-field="link_clicks">Link clicks</th><th class="n" data-field="ctr">CTR</th><th class="n" data-field="cpc">CPC</th><th class="n" data-field="purchases">Purch.</th></tr></thead>
+                <tbody data-draw="maud-agegender"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="ry-panel" id="maud-age-panel">
+            <div class="ry-phead"><h3>Age</h3><span class="ry-help" tabindex="0" role="button" aria-label="About age">?<span class="ry-tip" role="tooltip">Age groups as Meta reports them. Grey rows have fewer than 100 impressions: too few to compare.</span></span></div>
+            <div class="ry-tbl-wrap">
+              <table data-source="meta_aud" data-row-key="id">
+                <thead><tr><th data-field="segment">Age</th><th class="n" data-field="impressions">Impr.</th><th class="n" data-field="spend">Spend</th><th class="n" data-field="link_clicks">Link clicks</th><th class="n" data-field="ctr">CTR</th><th class="n" data-field="cpc">CPC</th><th class="n" data-field="purchases">Purch.</th></tr></thead>
+                <tbody data-draw="maud-age"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="ry-panel" id="maud-gender-panel">
+            <div class="ry-phead"><h3>Gender</h3><span class="ry-help" tabindex="0" role="button" aria-label="About gender">?<span class="ry-tip" role="tooltip">Gender as Meta reports it; Unknown is people who did not share it. Grey rows have fewer than 100 impressions: too few to compare.</span></span></div>
+            <div class="ry-tbl-wrap">
+              <table data-source="meta_aud" data-row-key="id">
+                <thead><tr><th data-field="segment">Gender</th><th class="n" data-field="impressions">Impr.</th><th class="n" data-field="spend">Spend</th><th class="n" data-field="link_clicks">Link clicks</th><th class="n" data-field="ctr">CTR</th><th class="n" data-field="cpc">CPC</th><th class="n" data-field="purchases">Purch.</th></tr></thead>
+                <tbody data-draw="maud-gender"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="ry-panel" id="maud-state-panel">
+            <div class="ry-phead"><h3>State</h3><span class="ry-help" tabindex="0" role="button" aria-label="About state">?<span class="ry-tip" role="tooltip">Where people were when they saw the ad (Meta region). Grey rows have fewer than 100 impressions: too few to compare.</span></span></div>
+            <div class="ry-tbl-wrap pm-scroll">
+              <table data-source="meta_aud" data-row-key="id">
+                <thead><tr><th data-field="segment">State</th><th class="n" data-field="impressions">Impr.</th><th class="n" data-field="spend">Spend</th><th class="n" data-field="link_clicks">Link clicks</th><th class="n" data-field="ctr">CTR</th><th class="n" data-field="cpc">CPC</th><th class="n" data-field="purchases">Purch.</th></tr></thead>
+                <tbody data-draw="maud-state"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="ry-panel" id="maud-country-panel">
+            <div class="ry-phead"><h3>Country</h3><span class="ry-help" tabindex="0" role="button" aria-label="About country">?<span class="ry-tip" role="tooltip">Country where the ad was shown. Grey rows have fewer than 100 impressions: too few to compare.</span></span></div>
+            <div class="ry-tbl-wrap">
+              <table data-source="meta_aud" data-row-key="id">
+                <thead><tr><th data-field="segment">Country</th><th class="n" data-field="impressions">Impr.</th><th class="n" data-field="spend">Spend</th><th class="n" data-field="link_clicks">Link clicks</th><th class="n" data-field="ctr">CTR</th><th class="n" data-field="cpc">CPC</th><th class="n" data-field="purchases">Purch.</th></tr></thead>
+                <tbody data-draw="maud-country"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="ry-panel" id="maud-platform-panel">
+            <div class="ry-phead"><h3>Platform</h3><span class="ry-help" tabindex="0" role="button" aria-label="About platform">?<span class="ry-tip" role="tooltip">Facebook, Instagram, Messenger or Audience Network. Grey rows have fewer than 100 impressions: too few to compare.</span></span></div>
+            <div class="ry-tbl-wrap">
+              <table data-source="meta_aud" data-row-key="id">
+                <thead><tr><th data-field="segment">Platform</th><th class="n" data-field="impressions">Impr.</th><th class="n" data-field="spend">Spend</th><th class="n" data-field="link_clicks">Link clicks</th><th class="n" data-field="ctr">CTR</th><th class="n" data-field="cpc">CPC</th><th class="n" data-field="purchases">Purch.</th></tr></thead>
+                <tbody data-draw="maud-platform"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="ry-panel" id="maud-placement-panel">
+            <div class="ry-phead"><h3>Placement</h3><span class="ry-help" tabindex="0" role="button" aria-label="About placement">?<span class="ry-tip" role="tooltip">Platform and position: Feed, Stories, Reels, Search and so on. Grey rows have fewer than 100 impressions: too few to compare.</span></span></div>
+            <div class="ry-tbl-wrap pm-scroll">
+              <table data-source="meta_aud" data-row-key="id">
+                <thead><tr><th data-field="segment">Placement</th><th class="n" data-field="impressions">Impr.</th><th class="n" data-field="spend">Spend</th><th class="n" data-field="link_clicks">Link clicks</th><th class="n" data-field="ctr">CTR</th><th class="n" data-field="cpc">CPC</th><th class="n" data-field="purchases">Purch.</th></tr></thead>
+                <tbody data-draw="maud-placement"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="ry-panel" id="maud-device-panel">
+            <div class="ry-phead"><h3>Device</h3><span class="ry-help" tabindex="0" role="button" aria-label="About device">?<span class="ry-tip" role="tooltip">Mobile app, mobile web or desktop. Grey rows have fewer than 100 impressions: too few to compare.</span></span></div>
+            <div class="ry-tbl-wrap">
+              <table data-source="meta_aud" data-row-key="id">
+                <thead><tr><th data-field="segment">Device</th><th class="n" data-field="impressions">Impr.</th><th class="n" data-field="spend">Spend</th><th class="n" data-field="link_clicks">Link clicks</th><th class="n" data-field="ctr">CTR</th><th class="n" data-field="cpc">CPC</th><th class="n" data-field="purchases">Purch.</th></tr></thead>
+                <tbody data-draw="maud-device"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div data-pm-pane="gpt" id="pm-gpt" hidden>
+        <h3 class="pm-sub">Report</h3>
+    <div class="ry-panel" id="gpt-creatives">
+              <div class="ry-phead"><h3>ChatGPT creatives</h3><span class="ry-help" tabindex="0" role="button" aria-label="About ChatGPT creatives">?<span class="ry-tip" role="tooltip">Ranked by spend. <b>Sleeveless</b> uses "firmness" and barely delivers: candidate to fix or replace. ChatGPT shows 0 conversions until "Sales" is linked to the campaign.</span></span></div>
+              <div class="ry-tbl-wrap">
+                <table data-source="gpt_creatives" data-row-key="ad">
+                  <thead><tr><th data-field="ad">Ad</th><th class="n" data-field="spend">Spend</th><th class="n" data-field="impressions">Impr.</th><th class="n" data-field="clicks">Clicks</th><th class="n" data-field="ctr">CTR</th><th class="n" data-field="cpc">CPC</th></tr></thead>
+                  <tbody data-draw="gpt-cr-body"></tbody>
+                </table>
+              </div>
+            </div>
+        <div class="ry-panel" id="gpt-struct-panel">
+          <div class="ry-phead"><h3>Ads, campaign and status</h3><span class="ry-help" tabindex="0" role="button" aria-label="About ChatGPT ads">?<span class="ry-tip" role="tooltip">Everything OpenAI reports per ad, for the period within Windsor's last 30 days. Conversions and attributed sales stay at 0 until "Sales" is linked to the campaign in OpenAI.</span></span></div>
+          <div class="ry-tbl-wrap">
+            <table data-source="gpt_struct_view" data-row-key="ad">
+              <thead><tr><th data-field="ad">Ad</th><th data-field="status">Status</th><th class="n" data-field="spend">Spend</th><th class="n" data-field="impressions">Impr.</th><th class="n" data-field="clicks">Clicks</th><th class="n" data-field="ctr">CTR</th><th class="n" data-field="cpc">CPC</th><th class="n" data-field="cpm">CPM</th><th class="n" data-field="conversions">Conv.</th><th class="n" data-field="sales">Attr. sales</th></tr></thead>
+              <tbody data-draw="gpt-struct-body"></tbody>
+            </table>
+          </div>
+        </div>
+        <h3 class="pm-sub">Country, device and platform</h3>
+        <div class="ry-panel" id="gaud-head">
+          <div class="pm-pick"><label for="gaud-pick-sel">Show</label><select class="dash-select" id="gaud-pick-sel" data-draw="gaud-pick" data-source="gpt_aud" aria-label="ChatGPT ad"></select></div>
+          <p class="ry-lab">Tables below are for <b data-draw="gaud-scope">—</b>. OpenAI reports country, device and platform one at a time and without conversions, so each table's totals can differ a little from the ad totals. It doesn't report age or gender.</p>
+        </div>
+        <div class="pm-grid">
+          <div class="ry-panel" id="gaud-country-panel">
+            <div class="ry-phead"><h3>Country</h3><span class="ry-help" tabindex="0" role="button" aria-label="About country">?<span class="ry-tip" role="tooltip">Country where the ad was shown. Grey rows have fewer than 100 impressions: too few to compare.</span></span></div>
+            <div class="ry-tbl-wrap">
+              <table data-source="gpt_aud" data-row-key="id">
+                <thead><tr><th data-field="segment">Country</th><th class="n" data-field="impressions">Impr.</th><th class="n" data-field="spend">Spend</th><th class="n" data-field="clicks">Clicks</th><th class="n" data-field="ctr">CTR</th><th class="n" data-field="cpc">CPC</th></tr></thead>
+                <tbody data-draw="gaud-country"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="ry-panel" id="gaud-device-panel">
+            <div class="ry-phead"><h3>Device</h3><span class="ry-help" tabindex="0" role="button" aria-label="About device">?<span class="ry-tip" role="tooltip">Device type the ad was shown on. Grey rows have fewer than 100 impressions: too few to compare.</span></span></div>
+            <div class="ry-tbl-wrap">
+              <table data-source="gpt_aud" data-row-key="id">
+                <thead><tr><th data-field="segment">Device</th><th class="n" data-field="impressions">Impr.</th><th class="n" data-field="spend">Spend</th><th class="n" data-field="clicks">Clicks</th><th class="n" data-field="ctr">CTR</th><th class="n" data-field="cpc">CPC</th></tr></thead>
+                <tbody data-draw="gaud-device"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="ry-panel" id="gaud-platform-panel">
+            <div class="ry-phead"><h3>Platform</h3><span class="ry-help" tabindex="0" role="button" aria-label="About platform">?<span class="ry-tip" role="tooltip">ChatGPT app or web the ad was shown on. Grey rows have fewer than 100 impressions: too few to compare.</span></span></div>
+            <div class="ry-tbl-wrap">
+              <table data-source="gpt_aud" data-row-key="id">
+                <thead><tr><th data-field="segment">Platform</th><th class="n" data-field="impressions">Impr.</th><th class="n" data-field="spend">Spend</th><th class="n" data-field="clicks">Clicks</th><th class="n" data-field="ctr">CTR</th><th class="n" data-field="cpc">CPC</th></tr></thead>
+                <tbody data-draw="gaud-platform"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORGANIC -->
+    <section class="ry-sec" id="organic" hidden>
+      <div class="ry-head"><h2>Organic social</h2><p>@rysnology and the RYSN Facebook page.</p><div class="ry-srcs"><span class="ry-src m">Instagram live: likes, comments</span><span class="ry-src h">Monthly report: reach, saves, Facebook</span></div>
+        <label class="ry-compare">Show <select class="dash-select" id="org-plat-filter"><option value="all">Instagram + Facebook</option><option value="Instagram">Instagram</option><option value="Facebook">Facebook</option></select></label></div>
+
+      <div class="ry-hero" id="org-hero" data-source="organic_analysis">
+        <div class="ry-hero-top"><b>The organic read</b>
+          <span class="ry-help" tabindex="0" role="button" aria-label="About the organic read">?<span class="ry-tip" role="tooltip">Written by Claude on the 3rd of each month from the uploaded report: what worked, what didn't and what to post next. Highlighted words are the ones to remember.</span></span></div>
+        <div data-draw="org-analysis" data-source="organic_analysis">—</div>
+      </div>
+
+      <div class="ry-kpis sm" data-draw="org-kpis" data-source="organic_view" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">—</div>
+
+      <div class="ry-grid2">
+        <div class="ry-panel" id="org-posts-panel">
+          <div class="ry-phead"><h3>Every post</h3>
+            <span class="ry-help" tabindex="0" role="button" aria-label="About this chart">?<span class="ry-tip" role="tooltip">One bar per post in date order, colored by format. Point at a bar for the caption and numbers.</span></span>
+            <div class="ry-legend"><span><i style="background:#2F4C81"></i>Reel</span><span><i style="background:#9C8FCC"></i>Carousel</span><span><i style="background:#6B7488"></i>Image</span><span><i style="background:#1C2536"></i>Video</span></div></div>
+          <p class="ry-lab" data-draw="org-chart-note" style="margin:-6px 0 6px">—</p>
+          <div class="ry-chart" data-draw="org-chart" data-source="organic_view">—</div>
+        </div>
+        <div class="ry-stack">
+          <div class="ry-panel" id="org-format-panel">
+            <div class="ry-phead"><h3>By format</h3><span class="ry-lab" data-draw="org-format-note">—</span></div>
+            <div class="ry-hbars" data-draw="org-format" data-source="organic_view">—</div>
+          </div>
+          <div class="ry-panel" id="org-day-panel">
+            <div class="ry-phead"><h3>By day of the week</h3>
+              <span class="ry-help" tabindex="0" role="button" aria-label="About days">?<span class="ry-tip" role="tooltip">Average per post by the day it went out. The best day is in cobalt. With few posts per day, read it as a hint.</span></span></div>
+            <div class="ry-hbars" data-draw="org-weekday" data-source="organic_view">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ry-two ry-mt">
+        <div class="ry-panel" id="org-insights-panel">
+          <div class="ry-phead"><h3>What the numbers say</h3>
+            <span class="ry-help" tabindex="0" role="button" aria-label="About these findings">?<span class="ry-tip" role="tooltip">Worked out on the page from the posts in the period: formats compared when each has at least 2 posts.</span></span></div>
+          <div class="ry-leaks" data-draw="org-insights" data-source="organic_view">—</div>
+        </div>
+        <div class="ry-panel" id="org-split-panel">
+          <div class="ry-phead"><h3>Instagram vs Facebook</h3></div>
+          <div class="ry-tbl-wrap"><table data-source="organic_view" data-row-key="platform">
+            <thead><tr><th>Platform</th><th class="n">Posts</th><th class="n">Reach</th><th class="n">Interactions</th><th class="n">Eng. rate</th><th class="n">Follows</th></tr></thead>
+            <tbody data-draw="org-split"></tbody></table></div>
+        </div>
+      </div>
+
+      <div class="ry-panel" id="org-top-panel">
+        <div class="ry-phead"><h3>Top posts</h3>
+          <span class="ry-help" tabindex="0" role="button" aria-label="About top posts">?<span class="ry-tip" role="tooltip">Ranked by engagement rate (interactions ÷ reach) when reach is loaded; by interactions otherwise.</span></span></div>
+        <div class="ry-tbl-wrap"><table data-source="organic_view" data-row-key="key">
+          <thead><tr><th data-field="date">Date</th><th data-field="caption">Post</th><th class="n" data-field="reach">Reach</th><th class="n" data-field="interactions">Interactions</th><th class="n">Eng. rate</th><th class="n">Saves + shares</th><th></th></tr></thead>
+          <tbody data-draw="org-top"></tbody></table></div>
+      </div>
+
+      <div class="ry-panel" id="org-upload-panel">
+        <div class="ry-phead"><h3>Upload the monthly report</h3><span class="ry-pill ink">Once a month</span></div>
+        <div class="ry-two" style="margin-bottom:0">
+          <div class="up-steps">
+            <div class="up-step"><span class="up-n">1</span><b>Business Suite</b><span>Insights → Content</span></div>
+            <div class="up-step"><span class="up-n">2</span><b>Last month</b><span>Instagram first</span></div>
+            <div class="up-step"><span class="up-n">3</span><b>Export data</b><span>Content, CSV</span></div>
+            <div class="up-step"><span class="up-n">4</span><b>Upload here</b><span>Read file, Save</span></div>
+            <div class="up-repeat"><svg class="i" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>Repeat 2 to 4 with <b>Facebook</b></div>
+          </div>
+          <div>
+            <div class="ry-form" style="grid-template-columns:1fr">
+              <label>Platform<select class="ry-in" id="org-platform"><option value="auto">Detect from the file</option><option value="Instagram">Instagram</option><option value="Facebook">Facebook</option></select></label>
+              <label>Report (CSV)<input type="file" id="org-file" accept=".csv,text/csv"></label>
+              <div><button class="ry-btn" id="org-read" type="button">Read file</button></div>
+            </div>
+            <p class="ry-lab">English or Spanish exports both work. Uploading the same month again updates the numbers instead of duplicating posts. Only editors of this page can save.</p>
+          </div>
+        </div>
+        <div data-draw="org-preview"></div>
+        <h3 style="font-size:15px;margin:14px 0 6px">Reports loaded</h3>
+        <div class="ry-tbl-wrap"><table data-source="organic_uploads" data-row-key="id">
+          <thead><tr><th data-field="at">Uploaded</th><th data-field="platforms">Platforms</th><th data-field="from">Covers</th><th class="n" data-field="posts">Posts</th></tr></thead>
+          <tbody data-draw="org-uploads"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- EMAIL -->
+    <section class="ry-sec" id="email" hidden>
+      <div class="ry-head"><h2>Email</h2><p>Eight flows live, from welcome to post-purchase.</p><div class="ry-srcs"><span class="ry-src k">Klaviyo</span><span class="ry-tagx test">Revenue: Klaviyo-attributed</span></div></div>
+      <div class="ry-kpis">
+        <div class="ry-kpi is-hero"><div class="ry-kpi-top"><span class="ry-ico"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></span><span class="ry-lab">Flow revenue</span></div><div class="ry-num" data-draw="e-flowrev" data-source="email_kpis" data-field="flow_revenue" data-row="0">—</div></div>
+        <div class="ry-kpi"><div class="ry-kpi-top"><span class="ry-ico"><svg class="i" viewBox="0 0 24 24"><path d="M3 10v4h3l8 5V5L6 10H3z"/><path d="M17.5 9a4.5 4.5 0 0 1 0 6"/></svg></span><span class="ry-lab">Campaign revenue</span></div><div class="ry-num" data-draw="e-camprev" data-source="email_kpis" data-field="campaign_revenue" data-row="0">—</div></div>
+        <div class="ry-kpi"><div class="ry-kpi-top"><span class="ry-ico"><svg class="i" viewBox="0 0 24 24"><path d="M4 12l16-8-5 16-3-6z"/></svg></span><span class="ry-lab">Emails delivered</span></div><div class="ry-num" data-draw="e-deliv" data-source="email_kpis" data-field="delivered" data-row="0">—</div></div>
+        <div class="ry-kpi"><div class="ry-kpi-top"><span class="ry-ico"><svg class="i" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M19 8v6M16 11h6"/></svg></span><span class="ry-lab">New subscribers</span></div><div class="ry-num" data-draw="e-subs" data-source="email_kpis" data-field="new_subscribers" data-row="0">—</div></div>
+      </div>
+      <div class="ry-panel" id="flows-panel">
+        <div class="ry-phead"><h3>Flow performance</h3><span class="ry-help" tabindex="0" role="button" aria-label="About flows">?<span class="ry-tip" role="tooltip">Flows with sends in the period. Open and click rates = unique opens or clicks ÷ delivered.</span></span></div>
+        <div class="ry-tbl-wrap">
+          <table data-source="flows_view" data-row-key="flow_id">
+            <thead><tr><th data-field="name">Flow</th><th data-field="status">Status</th><th class="n" data-field="delivered">Delivered</th><th class="n" data-field="open_rate">Open rate</th><th class="n" data-field="click_rate">Click rate</th><th class="n" data-field="conversions">Orders</th><th class="n" data-field="revenue">Revenue</th></tr></thead>
+            <tbody data-draw="flows-body"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="ry-panel" id="flow-detail-panel">
+        <div class="ry-phead"><h3>Email by email</h3>
+          <span class="ry-help" tabindex="0" role="button" aria-label="About email by email">?<span class="ry-tip" role="tooltip">Each email of the chosen flow in send order, with its subject line and preview. <b>Open rate</b> points at the subject and preview; <b>click-to-open</b> at the content and button; <b>still in flow</b> = how many of the people who got the first email got this one (purchases and flow filters take people out). Flags compare each email with the rest of its flow.</span></span>
+          <label class="ry-compare" style="margin-left:auto">Flow <select class="dash-select" data-draw="flow-pick" aria-label="Flow" data-source="flow_steps"></select></label></div>
+        <div data-draw="flow-sum"></div>
+        <div class="ry-legend" style="margin:6px 0 4px"><span><i style="background:#C9CEDB"></i>Delivered</span><span><i style="background:#2F4C81"></i>Opened</span><span><i style="background:#9C8FCC"></i>Clicked</span></div>
+        <div class="ry-chart" data-draw="flow-chart" data-source="flow_steps" style="min-height:230px">—</div>
+        <div class="ry-steps" data-draw="flow-steps" data-source="flow_steps">—</div>
+      </div>
+      <div class="ry-two">
+        <div class="ry-panel" id="campaigns-panel">
+          <div class="ry-phead"><h3>Campaigns</h3></div>
+          <div class="ry-tbl-wrap">
+            <table data-source="klaviyo_campaigns" data-row-key="campaign_id">
+              <thead><tr><th data-field="name">Campaign</th><th data-field="send_time">Sent</th><th class="n" data-field="delivered">Delivered</th><th class="n" data-field="open_rate">Open rate</th><th class="n" data-field="revenue">Revenue</th></tr></thead>
+              <tbody data-draw="camp-body"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="ry-panel" id="subs-panel">
+          <div class="ry-phead"><h3>Subscriber growth</h3><div class="ry-legend"><span><i style="background:#2F4C81"></i>New subscribers per day</span></div></div>
+          <div class="ry-chart" data-draw="subs-chart" data-source="subs" style="min-height:200px">—</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALERTS -->
+    <section class="ry-sec" id="alerts" hidden>
+      <div class="ry-head"><h2>Alerts</h2><p>What the daily check found.</p><div class="ry-srcs"><span class="ry-tagx known">Proposes only, waits for Camila's OK</span></div></div>
+      <p class="ry-err" id="alert-unsaved" hidden>That change wasn't saved. Only editors of this page can resolve alerts.</p>
+      <div class="ry-panel" id="alerts-panel">
+        <div class="ry-tbl-wrap">
+          <table data-source="alerts" data-row-key="id">
+            <thead><tr><th data-field="date">Date</th><th data-field="type">Type</th><th data-field="detail">Detail</th><th data-field="action">Suggested action</th><th data-field="status">Status</th></tr></thead>
+            <tbody data-draw="alerts-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLARITY -->
+    <section class="ry-sec" id="clarity" hidden>
+      <div class="ry-head"><h2>Clarity</h2></div>
+      <div class="cl-wait">
+        <div class="cl-status"><span class="st-ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><div><b>Waiting for the Clarity install on Webflow</b><span>Johann</span></div><span class="ry-pill warn" style="margin-left:auto">Pending</span></div>
+        <h3 class="st-h" style="margin-top:6px">What it will test on the product page</h3>
+        <div class="st-rules">
+          <div><span class="st-ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 4l2.4 5 5.6.8-4 3.9.9 5.6-4.9-2.6-4.9 2.6.9-5.6-4-3.9 5.6-.8z"/></svg></span><b>A single review</b><span>Do they scroll to reviews and leave?</span></div>
+          <div><span class="st-ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg></span><b>A new brand</b><span>Do they look for proof and the study?</span></div>
+          <div><span class="st-ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5v11"/></svg></span><b>A $129 decision</b><span>Where do they hesitate before the cart?</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MANUAL -->
+    <section class="ry-sec" id="manual" hidden>
+      <div class="ry-head"><h2>Manual data</h2><p>What the connectors can't read.</p><div class="ry-srcs"><span class="ry-tagx">Costs to Business</span><span class="ry-tagx">Touchpoints to Journey</span><span class="ry-tagx known">Or send them to Claude in chat</span></div></div>
+      <div class="mn-who">
+        <div><span class="st-av r">R</span><b>Rosalyn</b><span>Costs: per unit, per order, fees, fixed</span></div>
+        <div><span class="st-av c">C</span><b>Camila</b><span>Touchpoints: press, events, TikTok</span></div>
+        <div class="mn-lock"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Only page editors can save. Rosalyn needs edit access.</span></div>
+      </div>
+
+      <div class="ry-panel" id="costs-panel">
+        <div class="ry-phead"><h3>Costs</h3>
+          <span class="ry-help" tabindex="0" role="button" aria-label="About cost types">?<span class="ry-tip" role="tooltip"><b>Per unit:</b> making one Duo (serum + oil + packaging). <b>Per order:</b> shipping, inserts, packing. <b>% of revenue:</b> payment fees. <b>Fixed per month:</b> Shopify, Klaviyo, tools, fees. "Starts" is the first month it applies.</span></span></div>
+        <form class="ry-form" id="cost-form">
+          <label class="wide">Cost<input name="name" required maxlength="80" placeholder="e.g. Duo product cost"></label>
+          <label>Type<select class="ry-in" name="kind">
+            <option value="unit">Per unit</option><option value="order">Per order</option><option value="percent">% of revenue</option><option value="monthly">Fixed per month</option></select></label>
+          <label>Amount ($ or %)<input name="amount" type="number" step="0.01" min="0" required></label>
+          <label>Starts<input name="from" type="month" required value="2026-10"></label>
+          <label class="wide">Note<input name="note" maxlength="140" placeholder="Optional"></label>
+          <div><button class="ry-btn" type="submit">Save cost</button></div>
+        </form>
+        <p class="ry-err" id="cost-unsaved" hidden>That cost wasn't saved. Only editors of this page can save.</p>
+        <div class="ry-tbl-wrap"><table data-source="costs" data-row-key="id">
+          <thead><tr><th data-field="name">Cost</th><th data-field="kind">Type</th><th class="n" data-field="amount">Amount</th><th data-field="from">Starts</th><th data-field="note">Note</th><th></th></tr></thead>
+          <tbody data-draw="costs-body"></tbody></table></div>
+      </div>
+
+      <div class="ry-panel" id="signals-panel">
+        <div class="ry-phead"><h3>Organic and other touchpoints</h3>
+          <span class="ry-help" tabindex="0" role="button" aria-label="About touchpoints">?<span class="ry-tip" role="tooltip">One row per channel, metric and date (use the first day of the week for weekly numbers). <b>Reach</b> and <b>Link clicks</b> join the Customer journey; the rest show in the table.</span></span></div>
+        <form class="ry-form" id="signal-form">
+          <label>Date<input name="date" type="date" required min="2026-09-01" max="2027-12-31"></label>
+          <label>Channel<select class="ry-in" name="channel">
+            <option>Instagram organic</option><option>TikTok organic</option><option>Facebook organic</option><option>PR / press</option><option>Event</option><option>Word of mouth</option><option>Other</option></select></label>
+          <label>Metric<select class="ry-in" name="metric">
+            <option>Reach</option><option>Link clicks</option><option>Profile visits</option><option>Followers gained</option><option>Leads</option><option>Reviews</option><option>Sales attributed</option></select></label>
+          <label>Value<input name="value" type="number" step="1" min="0" required></label>
+          <label class="wide">Note<input name="note" maxlength="140" placeholder="Optional"></label>
+          <div><button class="ry-btn" type="submit">Save</button></div>
+        </form>
+        <p class="ry-err" id="signal-unsaved" hidden>That row wasn't saved. Only editors of this page can save.</p>
+        <div class="ry-tbl-wrap"><table data-source="manual_metrics" data-row-key="id">
+          <thead><tr><th data-field="date">Date</th><th data-field="channel">Channel</th><th data-field="metric">Metric</th><th class="n" data-field="value">Value</th><th data-field="note">Note</th><th></th></tr></thead>
+          <tbody data-draw="signals-body"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- LAYOUT -->
+    <section class="ry-sec" id="layout" hidden>
+      <div class="ry-head"><h2>Customize</h2><p>Hide what you don't use yet. Nothing is deleted: show it again here whenever you want.</p></div>
+      <div class="ry-panel" id="layout-panel">
+        <div class="ry-phead"><h3>What the page shows</h3><button class="ry-btn ghost sm" id="layout-showall" type="button" style="margin-left:auto">Show everything</button></div>
+        <p class="ry-err" id="layout-unsaved" hidden>That wasn't saved. Only editors of this page can change it.</p>
+        <div class="ly-list" data-draw="layout-list" data-source="layout"></div>
+      </div>
+    </section>
+
+    <div class="ry-foot" id="foot">
+      <p>Sources: Shopify; Meta Ads account 1773048170400089 and pixel 1278357184403368; Windsor.ai openai_ads account 2540 (last 30 days, older days from the saved history); Klaviyo account S2kGBb; Manual data. This page only reads from them.</p>
+    </div>
+  </main>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="app2.js"></script>
+<script src="app3.js"></script>
+<script src="app4.js"></script>
+<script src="app5.js"></script>
+<script src="pm.js"></script>

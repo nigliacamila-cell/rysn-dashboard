@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>RYSN Performance Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@300;500&display=swap">
+<style>
+  html, body { margin: 0; background: #F6F7FB; }
+  .dash-select { font: inherit; font-size: 13px; border: 1px solid #E4E7F0; border-radius: 10px; padding: 6px 9px; color: #1C2536; background: #fff; }
+  #dash-boot { font: 14px system-ui, sans-serif; color: #6B7488; padding: 40px; }
+  .dash-lock { max-width: 320px; margin: 18vh auto; font: 14px system-ui, sans-serif; color: #1C2536; display: grid; gap: 10px; }
+  .dash-lock input, .dash-lock button { font: inherit; padding: 9px 12px; border-radius: 10px; border: 1px solid #E4E7F0; }
+  .dash-lock button { background: #1C2536; color: #fff; border: 0; cursor: pointer; }
+  .dash-fresh { position: fixed; right: 14px; bottom: 12px; font: 12px system-ui, sans-serif; color: #6B7488; background: #fff; border: 1px solid #E4E7F0; border-radius: 20px; padding: 4px 10px; z-index: 50; }
+  .dash-fresh button { font: inherit; border: 0; background: none; color: #2F4C81; cursor: pointer; padding: 0 0 0 6px; }
+</style>
+<script src="/vendor/d3.min.js"></script>
+</head>
+<body>
+<div id="dash-root"><div id="dash-boot">Loading…</div></div>
+<script src="/runtime.js"></script>
+</body>
+</html>

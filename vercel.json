@@ -1,0 +1,6 @@
+{
+  "headers": [
+    { "source": "/assets/(.*)", "headers": [{ "key": "Content-Type", "value": "image/png" }, { "key": "Cache-Control", "value": "public, max-age=86400" }] }
+  ],
+  "functions": { "api/*.js": { "maxDuration": 60 } }
+}
