@@ -123,6 +123,21 @@
 
   const num = (name, id, field, fmt) => dash.draw(name, (e) => { const {d, row} = one(id); e.textContent = row ? fmt(row[field]) : statusText(d); });
   num('k-orders', 'kpis', 'orders', int);
+  dash.draw('k-orders-origin', (e) => {
+    const d = dash.data('orders_origin');
+    e.replaceChildren(el('b', 'ot-h', 'Where these orders came from'));
+    if (d.status !== 'ok') { e.append(el('span', '', d.status === 'error' ? "Couldn't load the sources." : 'Loading…')); return; }
+    if (!d.data.length) { e.append(el('span', '', 'No orders in this period.')); return; }
+    d.data.forEach((r) => {
+      const row = el('div', 'ot-r');
+      const bar = el('div', 'ot-bar'); const f = el('i'); f.style.width = Math.round(r.share * 100) + '%'; bar.append(f);
+      row.append(el('span', '', r.channel), el('span', 'ot-n', `${int(r.orders)} · ${pct(r.share, 0)} · ${usd(r.revenue, 0)}`), bar);
+      const sub = [r.how, r.codes ? 'code ' + r.codes : ''].filter(Boolean).join(' · ');
+      if (sub) row.append(el('span', 'ot-s', sub));
+      e.append(row);
+    });
+    e.append(el('span', 'ot-f', 'Each order counts once. Order: link tag (UTM), outside site, Klaviyo email, purchase Meta or ChatGPT reported that day. Direct / unknown = Shopify saw no tag.'));
+  });
   num('k-revenue', 'kpis', 'revenue', usdK);
   num('k-cpa', 'kpis', 'blended_cpa', (v) => (v == null ? 'None yet' : usd(v)));
   num('k-conv', 'kpis', 'site_conversion', (v) => pct(v));

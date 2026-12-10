@@ -174,11 +174,12 @@
       </div>
 
       <div class="ry-kpis">
-        <div class="ry-kpi is-hero" id="card-orders">
+        <div class="ry-kpi is-hero" id="card-orders" tabindex="0" aria-describedby="orders-origin-tip">
           <div class="ry-kpi-top"><span class="ry-ico"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span><span class="ry-lab">Orders</span>
             <span class="ry-help" tabindex="0" role="button" aria-label="About orders">?<span class="ry-tip" role="tooltip"><b>Shopify orders</b> in the period, without the ones marked Test/internal. During launch there is no fixed target: we are building our own baseline.</span></span></div>
           <div class="ry-num" data-draw="k-orders" data-source="kpis" data-field="orders" data-row="0">—</div>
           <div class="ry-meter" data-draw="m-orders"></div>
+          <div class="ry-tip ry-otip" id="orders-origin-tip" role="tooltip" data-draw="k-orders-origin"></div>
         </div>
         <div class="ry-kpi" id="card-revenue">
           <div class="ry-kpi-top"><span class="ry-ico"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M16.5 7.5C16 5.8 14.3 5 12 5s-4.5 1.1-4.5 3.2c0 4.6 9 2.4 9 7 0 2.1-2 3.3-4.5 3.3s-4.4-1.1-4.7-2.9"/></svg></span><span class="ry-lab">Revenue</span>
