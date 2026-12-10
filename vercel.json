@@ -1,9 +1,28 @@
 {
   "headers": [
-    { "source": "/assets/(.*)", "headers": [{ "key": "Content-Type", "value": "image/png" }, { "key": "Cache-Control", "value": "public, max-age=86400" }] }
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "image/png"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    }
   ],
   "functions": {
-    "api/ds.js": { "maxDuration": 60, "includeFiles": "data/**" },
-    "api/store.js": { "maxDuration": 60, "includeFiles": "data/**" }
-  }
+    "api/ds.js": {
+      "maxDuration": 60,
+      "includeFiles": "data/**"
+    },
+    "api/store.js": {
+      "maxDuration": 60,
+      "includeFiles": "data/**"
+    }
+  },
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ':(exclude)store' ':(exclude).github'"
 }

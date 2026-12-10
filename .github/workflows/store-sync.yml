@@ -1,0 +1,49 @@
+# Lets Claude's scheduled tasks read and write the rows saved on the dashboard (Supabase table "store").
+# - Push to main with files in store/write/<collection>/<id>.json -> saved in Supabase (shows on the site).
+# - Every 3 hours (and on demand) -> Supabase rows copied to store/snapshot/<collection>.json for the tasks to read.
+# Needs one repository secret: SUPABASE_SERVICE_KEY.
+name: Store sync
+on:
+  push:
+    branches: [main]
+    paths: ['store/write/**']
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: store-sync
+  cancel-in-progress: false
+env:
+  SUPABASE_URL: https://hhecnnghujtdnvixbkwx.supabase.co
+  SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+jobs:
+  import:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Save written documents in Supabase
+        run: |
+          BEFORE='${{ github.event.before }}'
+          if git cat-file -e "$BEFORE" 2>/dev/null; then FILES=$(git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- store/write); else FILES=$(git ls-files store/write); fi
+          echo "$FILES"
+          [ -z "$FILES" ] || node scripts/store-sync.mjs import $FILES
+  export:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/store-sync.mjs export
+      - name: Commit the snapshot if it changed
+        run: |
+          git add store/snapshot
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git -c user.name="store-sync" -c user.email="actions@users.noreply.github.com" commit -q -m "Store snapshot"
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i*5)); done; exit 1
