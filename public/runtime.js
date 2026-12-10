@@ -153,7 +153,7 @@
   window.claude = {use: async (name) => { if (name === 'db') return db; throw new Error(name + ' is not available here'); }};
 
   /* ---------- freshness badge ---------- */
-  let freshEl = null;
+  let freshEl = null, snapshot = null;
   function updateFresh() {
     if (!freshEl) {
       freshEl = document.createElement('div'); freshEl.className = 'dash-fresh';
@@ -161,6 +161,11 @@
     }
     const times = Object.values(entries).map((e) => e.at).filter(Boolean).sort();
     const busy = Object.values(entries).some((e) => e.status === 'loading' || e.refreshing);
+    if (snapshot) {
+      const day = snapshot.asOf ? new Date(snapshot.asOf + 'T12:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'}) : null;
+      freshEl.replaceChildren(document.createTextNode(busy ? 'Loading…' : day ? 'Data through ' + day + ' (updates daily)' : 'Waiting for the first daily update'));
+      return;
+    }
     freshEl.replaceChildren(document.createTextNode(busy ? 'Updating…' : times.length ? 'Data from ' + new Date(times[0]).toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'}) : ''));
     if (!busy) { const b = document.createElement('button'); b.textContent = 'Refresh'; b.onclick = () => Object.keys(entries).forEach((id) => load(id, true)); freshEl.append(b); }
   }
@@ -176,7 +181,7 @@
   /* ---------- boot: mount the artifact's page exactly as it is ---------- */
   const fix = (t) => t.replace(/"RManrope"/g, '"Manrope"').replace(/"RInter"/g, '"Inter"').replace(/\/_blob\/([0-9a-f]+)/g, '/assets/$1');
   async function boot() {
-    try { DEFS = await api('/api/ds'); } catch (err) { if (err.message !== 'locked') document.getElementById('dash-boot').textContent = "Couldn't start: " + err.message; return; }
+    try { DEFS = await api('/api/ds'); if (DEFS.__snapshot) { snapshot = DEFS.__snapshot; delete DEFS.__snapshot; if (snapshot.asOf) window.RYSN_ASOF = snapshot.asOf; } } catch (err) { if (err.message !== 'locked') document.getElementById('dash-boot').textContent = "Couldn't start: " + err.message; return; }
     const [html, ...css] = await Promise.all(['index.html', ...FILES_CSS].map((f) => fetch(PAGE + f).then((r) => r.text())));
     const style = document.createElement('style'); style.textContent = css.map(fix).join('\n'); document.head.append(style);
     const scripts = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map((m) => m[1]);

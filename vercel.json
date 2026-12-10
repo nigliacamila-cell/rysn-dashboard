@@ -2,5 +2,8 @@
   "headers": [
     { "source": "/assets/(.*)", "headers": [{ "key": "Content-Type", "value": "image/png" }, { "key": "Cache-Control", "value": "public, max-age=86400" }] }
   ],
-  "functions": { "api/*.js": { "maxDuration": 60 } }
+  "functions": {
+    "api/ds.js": { "maxDuration": 60, "includeFiles": "snapshot/**" },
+    "api/store.js": { "maxDuration": 60, "includeFiles": "snapshot/**" }
+  }
 }
