@@ -88,7 +88,8 @@ if (AGG.t) {
   save('kl_msg', tab);
 }
 const meta = load('meta', {});
-if (asOf && ok.length) { meta.asOf = asOf; meta.at = new Date().toISOString(); }
+const last = asOf || todo.reduce((x, t) => (t.to && t.to > x ? t.to : x), '');
+if (last && ok.length && (!meta.asOf || last >= meta.asOf)) { meta.asOf = last; meta.at = new Date().toISOString(); }
 meta.lastRun = {at: new Date().toISOString(), saved: ok.length, of: todo.length, failed: bad};
 save('meta', meta);
 fs.rmSync('tmp', {recursive: true, force: true});
