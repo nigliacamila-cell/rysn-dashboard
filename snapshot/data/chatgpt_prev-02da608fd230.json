@@ -1,0 +1,1 @@
+{"id":"chatgpt_prev","asOf":"2026-12-09","at":"2026-12-10T14:15:51.588Z","args":{"connector":"openai_ads","accounts":["2540"],"date_from":"2026-11-11","date_to":"2026-11-11","fields":["date","ad","spend","impressions","clicks","conversions"]},"answer":{"status":"done","data":[],"total_rows":0,"cache_age":{},"non_additive_fields":[]}}
