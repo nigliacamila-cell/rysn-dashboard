@@ -1,6 +1,6 @@
 import {DATASETS, fill, varsOf} from '../lib/datasets.js';
 import {run, TTL} from '../lib/sources.js';
-import {hasDb, cacheGet, cachePut} from '../lib/db.js';
+import {hasDb, cacheGet, cachePut, putRow} from '../lib/db.js';
 import {canView, send} from '../lib/auth.js';
 import crypto from 'node:crypto';
 
@@ -25,6 +25,7 @@ export default async function handler(req, res) {
     try {
       const answer = await run(def, args);
       if (hasDb()) { try { await cachePut(key, answer); } catch (e) { /* cache is optional */ } }
+      if (hasDb() && /^chatgpt(_launch)?$/.test(id)) { try { await keepGptHistory(answer); } catch (e) { /* history is best effort */ } }
       return send(res, 200, {answer, at: new Date().toISOString(), args});
     } catch (err) {
       if (cached) return send(res, 200, {answer: cached.body, at: cached.at, args, stale: String(err.message || err)});
@@ -32,5 +33,18 @@ export default async function handler(req, res) {
     }
   } catch (err) {
     return send(res, err.status || 500, {error: String(err.message || err)});
+  }
+}
+
+// Windsor's free plan only reaches 30 days back, so every finished day is kept in Supabase
+// (data/rysn/chatgpt_daily), the same history the Claude routine used to keep.
+const SHORT = {'RYSN Body Renewal Duo': 'duo', 'Midlife skin needs more than moisture': 'moisture', 'The sleeveless top can come back': 'sleeveless'};
+async function keepGptHistory(answer) {
+  const today = new Intl.DateTimeFormat('en-CA', {timeZone: 'America/Los_Angeles'}).format(new Date());
+  const saved = new Date().toISOString().slice(0, 10);
+  for (const r of (answer && answer.data) || []) {
+    if (!r.date || !r.ad || r.date >= today) continue;
+    const slug = SHORT[r.ad] || String(r.ad).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+    await putRow('data/rysn/chatgpt_daily', r.date + '_' + slug, {ad: r.ad, date: r.date, spend: Number(r.spend || 0), impressions: Number(r.impressions || 0), clicks: Number(r.clicks || 0), conversions: Number(r.conversions || 0), saved_at: saved});
   }
 }

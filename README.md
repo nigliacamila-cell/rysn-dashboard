@@ -15,7 +15,7 @@ El mismo dashboard del artifact de Claude, pero publicado en Vercel para que el 
 1. **Supabase**: SQL Editor → pegar `supabase/schema.sql` → Run. Si hay datos para importar, pegar también `supabase/seed.sql` → Run. Copiar *Project URL* y la *service_role key* (Settings → API).
 2. **Tokens**
    - Meta: Business Settings → Usuarios del sistema → generar token con `ads_read`, `read_insights`, `instagram_basic`, `instagram_manage_insights`, `pages_read_engagement`.
-   - Shopify: Dev Dashboard → crear app → scopes `read_orders`, `read_products`, `read_checkouts`, `read_customers` → instalar en la tienda → copiar Client ID y Client secret.
+   - Shopify: Dev Dashboard → crear app → scopes `read_orders`, `read_products`, `read_checkouts`, `read_customers` → en "Protected customer data" pedir acceso a nombre y email (para ver quién compró) → instalar en la tienda → copiar Client ID y Client secret.
    - Klaviyo: Settings → API keys → Private key de solo lectura (Read-only).
    - Windsor.ai: Settings → API key.
 3. **Vercel**: Add New → Project → importar este repo → en *Environment Variables* cargar los nombres de `.env.example` con sus valores → Deploy.
