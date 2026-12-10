@@ -414,6 +414,46 @@ dash.calc('flows_view', {
   }).sort((a, b) => b.revenue - a.revenue || b.delivered - a.delivered),
 });
 
+dash.calc('orders_origin', {
+  title: 'Where the period\'s orders came from',
+  description: 'One row per source for the orders counted in Orders (without Test/internal). Each order is placed once, in this order: the UTM Shopify saw or the cart passed; an outside site it arrived from; a Klaviyo email conversion of the same amount; a purchase Meta or ChatGPT reported that same day; otherwise Direct / unknown.',
+  inputs: ['orders_view', 'flows_view', 'klaviyo_campaigns', 'meta_daily', 'chatgpt_all'],
+  fn: (orders, flows, camps, metaDaily, gpt) => {
+    const real = orders.filter((o) => o.class !== 'Test/internal').map((o) => Object.assign({}, o, {ch: null, how: ''}));
+    const ref = (r) => {
+      r = String(r || '').toLowerCase();
+      if (!r || /rysn/.test(r) || /shopify|shop\.app|checkout/.test(r)) return null;
+      if (/facebook|instagram|fb\.|meta/.test(r)) return 'Meta';
+      if (/chatgpt|openai/.test(r)) return 'ChatGPT';
+      if (/google/.test(r)) return 'Google';
+      if (/klaviyo|mail/.test(r)) return 'Email';
+      return r;
+    };
+    real.forEach((o) => {
+      if (o.origin !== 'No UTM') { o.ch = o.origin; o.how = 'link tag'; return; }
+      const r = ref((o.origin_detail.match(/^arrived from (.+)$/) || [])[1]); if (r) { o.ch = r; o.how = 'came from that site'; }
+    });
+    const free = () => real.filter((o) => !o.ch);
+    /* Klaviyo: one conversion with a known amount matches the order of that amount; others take any open order. */
+    const claims = flows.map((f) => ({n: f.conversions || 0, v: f.revenue || 0})).concat(camps.map((c) => ({n: c.conversions || 0, v: c.revenue || 0}))).filter((c) => c.n > 0);
+    let emailLeft = 0;
+    claims.forEach((c) => {
+      const m = c.n === 1 && free().find((o) => Math.abs(o.total - c.v) < 0.01);
+      if (m) { m.ch = 'Email'; m.how = 'Klaviyo, same amount'; } else emailLeft += c.n;
+    });
+    free().slice(0, emailLeft).forEach((o) => { o.ch = 'Email'; o.how = 'Klaviyo reported'; });
+    /* Ads: purchases the platform reported on the order's day. */
+    const byDay = (rows, f) => { const m = new Map(); rows.forEach((r) => m.set(r.date, (m.get(r.date) || 0) + (Number(r[f]) || 0))); return m; };
+    [['Meta', byDay(metaDaily, 'purchases')], ['ChatGPT', byDay(gpt, 'conversions')]].forEach(([name, m]) => {
+      free().forEach((o) => { const left = m.get(o.date) || 0; if (left >= 1) { o.ch = name; o.how = name + ' reported a purchase that day'; m.set(o.date, left - 1); } });
+    });
+    free().forEach((o) => { o.ch = 'Direct / unknown'; o.how = 'no tag'; });
+    const groups = d3.rollups(real, (v) => ({orders: v.length, revenue: Math.round(d3.sum(v, (o) => o.total) * 100) / 100, how: [...new Set(v.map((o) => o.how))].join(', '), codes: [...new Set(v.map((o) => o.code).filter((c) => c && c !== '—'))].join(', ')}), (o) => o.ch);
+    return groups.map(([channel, g]) => Object.assign({channel, share: real.length ? g.orders / real.length : 0}, g))
+      .sort((a, b) => (a.channel === 'Direct / unknown') - (b.channel === 'Direct / unknown') || b.orders - a.orders);
+  },
+});
+
 dash.calc('email_kpis', {
   title: 'Email totals',
   description: 'Sums of Klaviyo attributed revenue and delivered emails across flows and campaigns, and new email subscribers, in the period.',
