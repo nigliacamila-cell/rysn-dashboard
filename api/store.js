@@ -1,7 +1,6 @@
 import {listRows, getRow, putRow, deleteRow, hasDb} from '../lib/db.js';
 import {canView, canEdit, send} from '../lib/auth.js';
 import crypto from 'node:crypto';
-import {gptHistory} from '../lib/snapshot.js';
 
 // Rows people save on the page (classifications, costs, concepts, changes...).
 // GET  /api/store?path=data/rysn/costs          -> rows
@@ -26,11 +25,6 @@ export default async function handler(req, res) {
       const [coll] = split(req.query.path || '');
       if (!ok(coll)) return send(res, 400, {error: 'Bad path'});
       let rows = await listRows(coll);
-      // ChatGPT days saved by the daily update are added to the ones already in Supabase.
-      if (coll === 'data/rysn/chatgpt_daily') {
-        const have = new Set(rows.map((r) => r.date + '|' + r.ad));
-        rows = rows.concat(gptHistory().filter((r) => !have.has(r.date + '|' + r.ad)).map((r) => Object.assign({id: r.date + '_' + r.ad}, r)));
-      }
       return send(res, 200, {rows});
     }
     if (req.method !== 'POST') return send(res, 405, {error: 'Method'});

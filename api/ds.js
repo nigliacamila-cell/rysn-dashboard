@@ -3,10 +3,10 @@ import {run, TTL} from '../lib/sources.js';
 import {hasDb, cacheGet, cachePut, putRow} from '../lib/db.js';
 import {canView, send} from '../lib/auth.js';
 import crypto from 'node:crypto';
-import {snapKey, readSnap, snapMeta} from '../lib/snapshot.js';
+import {answerFor, dataMeta} from '../lib/daily.js';
 
 // DATA_SOURCE=live calls the platforms with tokens. Otherwise (the default) the page reads
-// the daily snapshot that the Claude scheduled task saves in snapshot/.
+// the daily data that the Claude scheduled task saves in data/.
 const LIVE = process.env.DATA_SOURCE === 'live';
 
 // GET /api/ds            -> list of datasets and the filters each one uses
@@ -16,7 +16,7 @@ export default async function handler(req, res) {
   const id = req.query.id;
   if (!id) {
     const list = Object.fromEntries(Object.entries(DATASETS).map(([k, d]) => [k, {kind: d.kind, path: d.path, vars: varsOf(d)}]));
-    if (!LIVE) list.__snapshot = {kind: 'meta', asOf: snapMeta().asOf || null, at: snapMeta().at || null};
+    if (!LIVE) list.__snapshot = {kind: 'meta', asOf: dataMeta().asOf || null, at: dataMeta().at || null};
     return send(res, 200, list);
   }
   const def = DATASETS[id];
@@ -24,9 +24,12 @@ export default async function handler(req, res) {
   let params = {};
   try { params = JSON.parse(req.query.p || '{}'); } catch (e) { return send(res, 400, {error: 'Bad filters'}); }
   if (!LIVE) {
-    const snap = readSnap(snapKey(id, def, params));
-    if (!snap) return send(res, 404, {error: 'Not in the daily update. The dashboard saves the Month view once a day.'});
-    return send(res, 200, {answer: snap.answer, at: snap.at, args: snap.args});
+    try {
+      const args = fill(def, params);
+      const answer = answerFor(id, params);
+      if (!answer) return send(res, 404, {error: 'Not in the daily data'});
+      return send(res, 200, {answer, at: dataMeta().at || null, args});
+    } catch (err) { return send(res, err.status || 500, {error: String(err.message || err)}); }
   }
   const fresh = req.query.fresh === '1';
   try {

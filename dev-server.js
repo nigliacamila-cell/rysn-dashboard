@@ -10,6 +10,8 @@ http.createServer(async (req, res) => {
     req.query = Object.fromEntries(url.searchParams);
     let raw = ''; for await (const c of req) raw += c;
     try { req.body = raw ? JSON.parse(raw) : undefined; } catch (e) { req.body = undefined; }
+    // Without Supabase settings, saved rows come back empty so the page can still be tried.
+    if (url.pathname === '/api/store' && req.method === 'GET' && !process.env.SUPABASE_URL) { res.setHeader('Content-Type', 'application/json'); return res.end('{"rows":[]}'); }
     const mod = await import('./api/' + path.basename(url.pathname) + '.js');
     return mod.default(req, res);
   }
