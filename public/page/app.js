@@ -152,6 +152,7 @@
   num('e-camprev', 'email_kpis', 'campaign_revenue', (v) => usd(v));
   num('e-deliv', 'email_kpis', 'delivered', int);
   num('e-subs', 'email_kpis', 'new_subscribers', int);
+  dash.draw('e-subs-imp', (e) => { const {row} = one('email_kpis'); e.textContent = row && row.imported_subscribers ? `+${int(row.imported_subscribers)} added by importing a list` : ''; });
   dash.draw('s-new-sub', (e) => { e.replaceChildren(); const {row} = one('kpis'); if (!row) return; e.append(pill('info', `Known ${row.known}`), pill('neutral', `To review ${row.to_review}`)); });
 
   /* Meters under each card: progress toward target, status chip, change vs prior period */
@@ -358,7 +359,7 @@
     const w = leakIndex(d.data);
     d.data.forEach((r, i) => {
       const s = el('div', 'ry-jstep' + (i === w ? ' is-leak' : ''));
-      s.append(el('span', '', r.step), el('b', '', int(r.value)));
+      s.append(el('span', '', r.label || r.step), el('b', '', int(r.value)));
       s.append(el('em', '', i === 0 ? fmtDate(r.from) + ' – ' + fmtDate(r.to) : i === w ? `! Biggest loss: ${pct(r.rate, 0)} continue` : i === 2 && r.rate > 1 ? 'incl. direct, organic, email' : r.rate == null ? '—' : `${pct(Math.min(r.rate, 9.99), r.rate < 0.1 ? 1 : 0)} of previous`));
       e.append(s);
     });

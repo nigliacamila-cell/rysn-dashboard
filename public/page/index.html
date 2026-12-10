@@ -208,8 +208,8 @@
           <div class="ry-meter" data-draw="m-conv"></div>
         </div>
         <div class="ry-kpi" id="card-visits">
-          <div class="ry-kpi-top"><span class="ry-ico"><svg class="i" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="ry-lab">Visits</span>
-            <span class="ry-help" tabindex="0" role="button" aria-label="About visits">?<span class="ry-tip" role="tooltip"><b>PageView events</b> from pixel 1278357184403368. Meta keeps 28 days of these, so older periods show partial visits.</span></span></div>
+          <div class="ry-kpi-top"><span class="ry-ico"><svg class="i" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="ry-lab">Page views</span>
+            <span class="ry-help" tabindex="0" role="button" aria-label="About visits">?<span class="ry-tip" role="tooltip"><b>PageView events</b> from pixel 1278357184403368. Every page load counts, so this is not the number of people, and it includes our own visits (Rosalyn, Camila, Delfi). Meta keeps 28 days of these, so older periods show partial visits.</span></span></div>
           <div class="ry-num" data-draw="k-visits" data-source="kpis" data-field="visits" data-row="0">—</div>
           <div class="ry-meter" data-draw="m-visits"></div>
         </div>
@@ -476,7 +476,7 @@
           </div>
           <div class="ry-panel" id="after-panel">
             <div class="ry-phead"><h3>After the first touch</h3>
-              <span class="ry-help" tabindex="0" role="button" aria-label="About retention">?<span class="ry-tip" role="tooltip"><b>Joined the list:</b> Klaviyo "Subscribed to Email Marketing". <b>Bought again:</b> Shopify orders from returning customers. <b>Recovered by email:</b> orders Klaviyo attributes to flows.</span></span></div>
+              <span class="ry-help" tabindex="0" role="button" aria-label="About retention">?<span class="ry-tip" role="tooltip"><b>Joined the list:</b> Klaviyo "Subscribed to Email Marketing", without people added by importing a list (like Rosalyn's Ladies Night). <b>Bought again:</b> Shopify orders from returning customers. <b>Recovered by email:</b> orders Klaviyo attributes to flows.</span></span></div>
             <div class="ry-hbars" data-draw="after" data-source="journey_after">—</div>
           </div>
         </div>
@@ -763,7 +763,7 @@
         <div class="ry-kpi is-hero"><div class="ry-kpi-top"><span class="ry-ico"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></span><span class="ry-lab">Flow revenue</span></div><div class="ry-num" data-draw="e-flowrev" data-source="email_kpis" data-field="flow_revenue" data-row="0">—</div></div>
         <div class="ry-kpi"><div class="ry-kpi-top"><span class="ry-ico"><svg class="i" viewBox="0 0 24 24"><path d="M3 10v4h3l8 5V5L6 10H3z"/><path d="M17.5 9a4.5 4.5 0 0 1 0 6"/></svg></span><span class="ry-lab">Campaign revenue</span></div><div class="ry-num" data-draw="e-camprev" data-source="email_kpis" data-field="campaign_revenue" data-row="0">—</div></div>
         <div class="ry-kpi"><div class="ry-kpi-top"><span class="ry-ico"><svg class="i" viewBox="0 0 24 24"><path d="M4 12l16-8-5 16-3-6z"/></svg></span><span class="ry-lab">Emails delivered</span></div><div class="ry-num" data-draw="e-deliv" data-source="email_kpis" data-field="delivered" data-row="0">—</div></div>
-        <div class="ry-kpi"><div class="ry-kpi-top"><span class="ry-ico"><svg class="i" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M19 8v6M16 11h6"/></svg></span><span class="ry-lab">New subscribers</span></div><div class="ry-num" data-draw="e-subs" data-source="email_kpis" data-field="new_subscribers" data-row="0">—</div></div>
+        <div class="ry-kpi"><div class="ry-kpi-top"><span class="ry-ico"><svg class="i" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M19 8v6M16 11h6"/></svg></span><span class="ry-lab">New subscribers</span><span class="ry-help" tabindex="0" role="button" aria-label="About new subscribers">?<span class="ry-tip" role="tooltip">People who signed up on their own (pop-up, footer, checkout). Imported lists are not counted here.</span></span></div><div class="ry-num" data-draw="e-subs" data-source="email_kpis" data-field="new_subscribers" data-row="0">—</div><div class="ry-mline" data-draw="e-subs-imp"></div></div>
       </div>
       <div class="ry-panel" id="flows-panel">
         <div class="ry-phead"><h3>Flow performance</h3><span class="ry-help" tabindex="0" role="button" aria-label="About flows">?<span class="ry-tip" role="tooltip">Flows with sends in the period. Open and click rates = unique opens or clicks ÷ delivered.</span></span></div>

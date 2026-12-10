@@ -145,16 +145,20 @@ dash.loader('klaviyo_campaigns', {
 });
 
 dash.loader('subs', {
-  description: 'Turns the Klaviyo daily counts of "Subscribed to Email Marketing" into one row per Pacific day.',
+  description: 'Turns the Klaviyo daily counts of "Subscribed to Email Marketing" into one row per Pacific day. new_subscribers leaves out people added by importing a list (lists named in IMPORTED_LISTS in lib/daily.js); imported counts them apart.',
   fn: ({answer, args}) => {
     const a = typeof answer === 'string' ? JSON.parse(answer) : answer;
     if (a && a.errors) throw new Error((a.errors[0] && a.errors[0].detail) || 'Klaviyo error');
     const m = /datetime,(\d{4}-\d{2}-\d{2})/.exec(String(args.body.data.attributes.filter[0]));
     const first = m ? m[1] : '0000-00-00';
     const at = a.data.attributes;
-    const counts = (at.data[0] && at.data[0].measurements.count) || [];
+    const ms = (at.data[0] && at.data[0].measurements) || {};
+    const counts = ms.count || [], imp = ms.imported || [];
     const pt = new Intl.DateTimeFormat('en-CA', {timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit'});
-    return at.dates.map((d, i) => ({date: pt.format(new Date(d)), new_subscribers: Number(counts[i] || 0)})).filter((r) => r.date >= first);
+    return at.dates.map((d, i) => {
+      const all = Number(counts[i] || 0), imported = Math.min(all, Number(imp[i] || 0));
+      return {date: pt.format(new Date(d)), new_subscribers: all - imported, imported, all_subscribers: all};
+    }).filter((r) => r.date >= first);
   },
 });
 
@@ -328,11 +332,11 @@ dash.calc('journey', {
     const bought = orders.filter((o) => o.class !== 'Test/internal' && inWin(o.date)).length;
     const attempts = checkouts.filter((c) => c.dup !== 'Duplicate' && inWin(c.date)).length;
     const rows = [
-      {step: 'Seen', stage: 'Awareness', meta: d3.sum(m, (r) => r.impressions), chatgpt: d3.sum(g, (r) => r.impressions), other: org('Reach') + d3.sum(organic.filter((r) => inWin(String(r.date))), (r) => +r.reach || 0), site: 0, source: 'Ad impressions + organic reach'},
-      {step: 'Clicked', stage: 'Interest', meta: d3.sum(m, (r) => r.link_clicks), chatgpt: d3.sum(g, (r) => r.clicks), other: org('Link clicks'), site: 0, source: 'Link clicks to the site'},
-      {step: 'Visited', stage: 'Consideration', meta: 0, chatgpt: 0, other: 0, site: ev('PageView'), source: 'Pixel page views'},
-      {step: 'Viewed the Duo', stage: 'Consideration', meta: 0, chatgpt: 0, other: 0, site: ev('ViewProduct') + ev('ViewContent'), source: 'Pixel product views'},
-      {step: 'Added to cart', stage: 'Intent', meta: 0, chatgpt: 0, other: 0, site: ev('AddToCart'), source: 'Pixel add to cart'},
+      {step: 'Seen', label: 'Times seen', stage: 'Awareness', meta: d3.sum(m, (r) => r.impressions), chatgpt: d3.sum(g, (r) => r.impressions), other: org('Reach') + d3.sum(organic.filter((r) => inWin(String(r.date))), (r) => +r.reach || 0), site: 0, source: 'Ad impressions + organic reach (times shown, not people)'},
+      {step: 'Clicked', label: 'Ad clicks', stage: 'Interest', meta: d3.sum(m, (r) => r.link_clicks), chatgpt: d3.sum(g, (r) => r.clicks), other: org('Link clicks'), site: 0, source: 'Link clicks to the site'},
+      {step: 'Visited', label: 'Page views', stage: 'Consideration', meta: 0, chatgpt: 0, other: 0, site: ev('PageView'), source: 'Pixel page views (every page load, not people; includes our own visits)'},
+      {step: 'Viewed the Duo', label: 'Duo page views', stage: 'Consideration', meta: 0, chatgpt: 0, other: 0, site: ev('ViewProduct') + ev('ViewContent'), source: 'Pixel product views (not people; includes our own visits)'},
+      {step: 'Added to cart', label: 'Add to cart', stage: 'Intent', meta: 0, chatgpt: 0, other: 0, site: ev('AddToCart'), source: 'Pixel add-to-cart events'},
       {step: 'Started checkout', stage: 'Intent', meta: 0, chatgpt: 0, other: 0, site: attempts + bought, source: 'Shopify checkouts (abandoned attempts + orders)'},
       {step: 'Bought', stage: 'Purchase', meta: 0, chatgpt: 0, other: 0, site: bought, source: 'Shopify orders'},
     ];
@@ -462,6 +466,7 @@ dash.calc('email_kpis', {
     flow_revenue: d3.sum(flows, (f) => f.revenue), campaign_revenue: d3.sum(camps, (c) => c.revenue),
     delivered: d3.sum(flows, (f) => f.delivered) + d3.sum(camps, (c) => c.delivered),
     new_subscribers: d3.sum(subs, (s) => s.new_subscribers),
+    imported_subscribers: d3.sum(subs, (s) => s.imported || 0),
   }],
 });
 

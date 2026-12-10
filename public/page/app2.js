@@ -75,7 +75,7 @@
       }
       const row = el('div', 'ry-jrow');
       row.append(el('div', 'ry-jstage', r.stage));
-      const nm = el('div', 'ry-jname'); nm.append(el('b', '', r.step), el('small', '', r.source));
+      const nm = el('div', 'ry-jname'); nm.append(el('b', '', r.label || r.step), el('small', '', r.source));
       const bar = el('div', 'ry-jbar'); const full = r.value ? Math.log10(r.value + 1) / lmax * 100 : 0;
       seg.forEach(([k, c]) => { if (r[k] > 0) { const s = el('span'); s.style.width = (full * r[k] / r.value) + '%'; s.style.background = c; bar.append(s); } });
       nm.append(bar);
