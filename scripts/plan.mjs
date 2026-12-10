@@ -57,6 +57,7 @@ for (let d = kFrom; d <= to; d = addDays(d, 1)) {
   add('kl_camp', 'Klaviyo', 'get_campaign_report', {conversion_metric_id: ORDER, statistics: ['delivered', 'opens_unique', 'clicks_unique', 'conversions'], value_statistics: ['conversion_value'], timeframe}, d, d);
 }
 add('kl_subs', 'Klaviyo', 'query_metric_aggregates', {body: {data: {type: 'metric-aggregate', attributes: {metric_id: 'TvG8PT', measurements: ['count'], interval: 'day', timezone: 'America/Los_Angeles', filter: [`greater-or-equal(datetime,${from}T00:00:00)`, `less-than(datetime,${addDays(to, 1)}T00:00:00)`]}}}}, from, to);
+add('kl_list_subs', 'Klaviyo', 'query_metric_aggregates', {body: {data: {type: 'metric-aggregate', attributes: {metric_id: 'XHyWtu', measurements: ['count'], interval: 'day', by: ['List'], timezone: 'America/Los_Angeles', filter: [`greater-or-equal(datetime,${from}T00:00:00)`, `less-than(datetime,${addDays(to, 1)}T00:00:00)`]}}}}, from, to);
 add('flow_defs', 'Klaviyo', 'get_flows', DATASETS.flow_defs.args);
 if (back) add('kl_msg_names', 'Klaviyo', 'get_flow_report', {conversion_metric_id: ORDER, statistics: ['recipients'], group_by: ['flow_id', 'flow_message_id', 'flow_message_name'], timeframe: {key: 'last_365_days'}});
 for (const id of ['orders', 'checkouts', 'reviews']) add(id, 'Shopify', 'graphql_query', DATASETS[id].args);
