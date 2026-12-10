@@ -2,11 +2,11 @@
 // and whether Supabase answers. No password needed; it shows no data.
 import {hasDb} from '../lib/db.js';
 import {send} from '../lib/auth.js';
-import {snapMeta} from '../lib/snapshot.js';
+import {dataMeta} from '../lib/daily.js';
 
 export default async function handler(req, res) {
   const has = (k) => !!process.env[k];
-  const out = {settings: {SUPABASE_URL: has('SUPABASE_URL'), SUPABASE_SERVICE_KEY: has('SUPABASE_SERVICE_KEY'), EDIT_KEY: has('EDIT_KEY'), VIEW_KEY: has('VIEW_KEY')}, snapshot: snapMeta().asOf || 'none yet', keyType: (process.env.SUPABASE_SERVICE_KEY || '').trim().startsWith('eyJ') ? 'jwt' : (process.env.SUPABASE_SERVICE_KEY || '').trim().split('_').slice(0, 2).join('_') || 'none'};
+  const out = {settings: {SUPABASE_URL: has('SUPABASE_URL'), SUPABASE_SERVICE_KEY: has('SUPABASE_SERVICE_KEY'), EDIT_KEY: has('EDIT_KEY'), VIEW_KEY: has('VIEW_KEY')}, dataThrough: dataMeta().asOf || 'none yet', lastRun: dataMeta().lastRun || null, keyType: (process.env.SUPABASE_SERVICE_KEY || '').trim().startsWith('eyJ') ? 'jwt' : (process.env.SUPABASE_SERVICE_KEY || '').trim().split('_').slice(0, 2).join('_') || 'none'};
   if (hasDb()) {
     try {
       const url = process.env.SUPABASE_URL.trim().replace(/\/+$/, '').replace(/\/rest\/v1$/, '');

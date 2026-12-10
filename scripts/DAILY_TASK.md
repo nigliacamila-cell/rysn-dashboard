@@ -1,17 +1,23 @@
-# Daily update (Claude scheduled task, 1:05 AM Pacific)
+# Daily data update (Claude scheduled task, 1:05 AM Pacific)
 
-Reads Meta, Shopify, Klaviyo and Windsor with Camila's Claude connectors and saves the answers
-in `snapshot/`. Pushing to `main` makes Vercel publish the new data. Data covers the last
-finished Pacific day. The Month view of each month is saved; other views show "Not in the daily update".
+The dashboard reads `data/*.json`: one row per day for every platform. This task adds the last
+finished days with Camila's Claude connectors (Meta, Windsor.ai, Klaviyo, Shopify) and pushes to
+`main`; Vercel then publishes it. The site rebuilds any period (Day, Week, Month, Year, Custom,
+comparisons, breakdowns) from these daily rows. Nothing here needs platform tokens.
 
-1. `git checkout main && git pull origin main`
-2. `node scripts/plan.mjs` prints each call: dataset, connector, tool, exact arguments, and the file for its answer.
-3. For each call, use that connector tool with exactly those arguments, then write the tool's answer,
-   unchanged and complete, as JSON into the file shown (Write tool). Do not summarize or reformat rows.
-   - Windsor `get_data`: if the answer has a `status` other than `done`, call again with the same arguments until it is `done`.
-   - Meta `ads_get_ig_media`: if the answer has `next_cursor`, fetch the next pages (same arguments plus `cursor`)
-     and save one answer with all `ig_media` items together and no `next_cursor`.
+1. `git fetch origin main && git checkout main && git pull origin main`
+2. `node scripts/plan.mjs` (daily) — or, only when asked for the one-time history,
+   `node scripts/plan.mjs backfill 2026-09-01`.
+3. For every call listed, use that connector tool with exactly those arguments (Meta calls may add
+   the required client fields such as client_conversation_id). Then save the answer, unchanged and
+   complete, as JSON in the file shown:
+   - If the tool says the result was too large and was saved to a file, copy that file:
+     `cp "<that path>" <file shown>` (do not read or retype it).
+   - Otherwise write the answer as it came (Write tool).
+   - Meta `pagination.next_cursor` (or `next_cursor` on ig media): fetch the next page with the same
+     arguments plus `cursor`, and save it next to the first as `tmp/N-family.p2.json`, `.p3.json`, ...
+   - Windsor: if `status` is not `done`, call again with the same arguments until it is.
    - If a call fails, skip it and go on.
-4. `node scripts/save.mjs`
-5. `git add snapshot && git commit -m "Daily data <asOf>" && git push origin main`
-6. Reply with one line: how many were saved and which failed.
+4. `node scripts/ingest.mjs` (it says how many were saved and which failed)
+5. `git add data && git commit -m "Daily data" && git push origin main` (retry up to 4 times on network errors)
+6. Finish with one line in Spanish: how many were saved and which failed.
