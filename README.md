@@ -2,6 +2,14 @@
 
 El mismo dashboard del artifact de Claude, pero publicado en Vercel para que el cliente lo vea con un link y datos en vivo.
 
+## Cómo se actualizan los datos
+
+Una tarea programada de Claude corre todos los días a la 1:05 AM Pacific. Lee Meta, Shopify, Klaviyo y Windsor con los conectores de Claude de Camila y guarda las respuestas en `snapshot/` (ver `scripts/DAILY_TASK.md`). Al subir eso a `main`, Vercel publica los datos nuevos solo. Así Vercel no necesita tokens de las plataformas.
+
+- Los datos llegan hasta el último día completo (hora Pacific).
+- Se guarda la vista **Month** de cada mes. Day, Week, Year y Custom muestran "Not in the daily update".
+- Para volver a datos en vivo con tokens: poner `DATA_SOURCE=live` y los tokens de `.env.example` en Vercel.
+
 ## Cómo funciona
 
 - `public/page/`: las pantallas del dashboard, copiadas sin cambios.

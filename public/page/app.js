@@ -11,7 +11,7 @@
 
   /* ---------- Dates (Pacific) ---------- */
   const ptDay = (dt) => new Intl.DateTimeFormat('en-CA', {timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit'}).format(dt);
-  const today = ptDay(new Date());
+  const today = window.RYSN_ASOF || ptDay(new Date());
   const addDays = (s, n) => new Date(Date.parse(s + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
   const diffDays = (a, b) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 864e5);
   const ptOffsetH = (s) => (/PDT/.test(new Date(s + 'T20:00:00Z').toLocaleString('en-US', {timeZone: 'America/Los_Angeles', timeZoneName: 'short'})) ? 7 : 8);
