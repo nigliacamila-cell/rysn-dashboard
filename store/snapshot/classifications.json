@@ -1,0 +1,36 @@
+[
+ {
+  "note": "Rosalyn",
+  "class": "Test/internal",
+  "order": "#1001",
+  "id": "1001"
+ },
+ {
+  "note": "Confirmed by Camila",
+  "class": "Known",
+  "order": "#1002",
+  "id": "1002"
+ },
+ {
+  "note": "Confirmed by Camila",
+  "class": "Known",
+  "order": "#1003",
+  "id": "1003"
+ },
+ {
+  "class": "New",
+  "order": "#1004",
+  "id": "1004"
+ },
+ {
+  "note": "Probable, RYSNSKINCARE20 code",
+  "class": "Known",
+  "order": "#1005",
+  "id": "1005"
+ },
+ {
+  "class": "New",
+  "order": "#1006",
+  "id": "1006"
+ }
+]

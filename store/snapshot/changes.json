@@ -1,0 +1,47 @@
+[
+ {
+  "date": "2026-11-16",
+  "type": "New ads",
+  "title": "Meta launch ads created",
+  "detail": "RYSN_Launch_Sales_W1: one ad set, 3 concepts (Mirror, Moisture, Approach), $15/day, optimizing for purchases.",
+  "channel": "Meta",
+  "saved_at": "2026-12-06",
+  "id": "2026-11-16-meta-w1"
+ },
+ {
+  "date": "2026-11-18",
+  "type": "Launch",
+  "title": "Launch and ChatGPT ads start",
+  "detail": "First day of the launch. ChatGPT campaign RYSN_Launch_Clicks_US starts delivering (Moisture, Duo, Sleeveless).",
+  "channel": "Business",
+  "saved_at": "2026-12-06",
+  "id": "2026-11-18-launch"
+ },
+ {
+  "date": "2026-11-27",
+  "type": "Event",
+  "title": "Black Friday weekend",
+  "detail": "Auction prices rise for everyone; Meta CPMs ran $130 to $310 around these days.",
+  "channel": "External",
+  "saved_at": "2026-12-06",
+  "id": "2026-11-27-bfcm"
+ },
+ {
+  "date": "2026-12-02",
+  "type": "Tracking",
+  "title": "Pixel events verified",
+  "detail": "PageView, ViewProduct, AddToCart (Webflow) and InitiateCheckout (Shopify) confirmed on the Meta pixel.",
+  "channel": "Site",
+  "saved_at": "2026-12-06",
+  "id": "2026-12-02-tracking"
+ },
+ {
+  "date": "2026-12-04",
+  "type": "Tracking",
+  "title": "Purchase event confirmed",
+  "detail": "Meta shows its first attributed purchase (Mirror ad), so purchases now reach Meta end to end.",
+  "channel": "Meta",
+  "saved_at": "2026-12-06",
+  "id": "2026-12-04-purchase"
+ }
+]

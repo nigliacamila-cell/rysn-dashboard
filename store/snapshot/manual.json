@@ -1,0 +1,22 @@
+[
+ {
+  "cpc": 3.31,
+  "ctr": 0.019,
+  "spend": 304.45,
+  "clicks": 92,
+  "source": "manual",
+  "channel": "ChatGPT",
+  "impressions": 4835,
+  "id": "chatgpt_to_1130"
+ },
+ {
+  "cpc": 5.99,
+  "ctr": 0.014,
+  "spend": 209.74,
+  "clicks": 35,
+  "source": "manual",
+  "channel": "Meta",
+  "impressions": 2502,
+  "id": "meta_to_1130"
+ }
+]
