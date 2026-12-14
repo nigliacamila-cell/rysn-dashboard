@@ -1,0 +1,101 @@
+{
+ "week_start": "2026-12-07",
+ "week_end": "2026-12-13",
+ "written_at": "2026-12-14T15:34:17.868Z",
+ "stage": "Launch · week 4",
+ "headline": "Two new customers at half last week's cost; Moisture outclicks Duo",
+ "tested": [
+  "Moisture, Duo and Sleeveless on ChatGPT; Duo took 66% of spend.",
+  "Meta at $15/day; Moisture took nearly all $105."
+ ],
+ "learned": [
+  "ChatGPT: Moisture clicked 2.90% vs Duo 1.32%; channel 1.73%.",
+  "Meta CTR fell to 2.97% from 7.80%; 539 impressions, too early.",
+  "Both new customers paid $129 with no discount code."
+ ],
+ "revenue": 258,
+ "orders": 2,
+ "kpis": [
+  {
+   "label": "Orders",
+   "value": "2",
+   "delta": "+0",
+   "good": null,
+   "target": "",
+   "progress": 0
+  },
+  {
+   "label": "Revenue",
+   "value": "$258",
+   "delta": "+$8",
+   "good": null,
+   "target": "",
+   "progress": 0
+  },
+  {
+   "label": "New customers",
+   "value": "2",
+   "delta": "+1",
+   "good": true,
+   "target": "",
+   "progress": 0
+  },
+  {
+   "label": "Subscription orders",
+   "value": "0",
+   "delta": "-1",
+   "good": null,
+   "target": "",
+   "progress": 0
+  },
+  {
+   "label": "Reviews",
+   "value": "2",
+   "delta": "+0",
+   "good": null,
+   "target": "",
+   "progress": 0
+  },
+  {
+   "label": "Cost per new customer",
+   "value": "$142",
+   "delta": "-$135",
+   "good": true,
+   "target": "",
+   "progress": 0
+  },
+  {
+   "label": "Ad spend",
+   "value": "$283",
+   "delta": "+$6",
+   "good": null,
+   "target": "$230 a week",
+   "progress": 1.23
+  },
+  {
+   "label": "Total return",
+   "value": "0.91x",
+   "delta": "+0.01x",
+   "good": null,
+   "target": "",
+   "progress": 0
+  }
+ ],
+ "wins": [
+  "Cost per new customer fell to $142 from $277.",
+  "2 new customers on Dec 9, no discount codes.",
+  "3 new email subscribers, none imported."
+ ],
+ "watch": [
+  "ChatGPT spent $1 Friday and $0 Saturday again.",
+  "Ad spend $283 vs our $230 weekly budget.",
+  "Duo took 66% of ChatGPT spend at 1.32% CTR."
+ ],
+ "next": [
+  "Shift ChatGPT spend toward Moisture; Duo clicks 1.32%.",
+  "Launch science-led headline test once Rosalyn approves.",
+  "Add UTMs; 0 orders carry a source today."
+ ],
+ "tracking": "ChatGPT conversions are not linked yet and orders carry no UTMs.",
+ "email_text": "Hi Rosalyn,\n\nWeek 4 since launch: we're still building our baseline.\n\nWhat we tested\n- ChatGPT: Moisture, Duo and Sleeveless. Duo took 66% of the spend ($118 of $178).\n- Meta at $15/day: almost all of the $105 went to Moisture; Approach and Mirror barely delivered.\n\nWhat we learned\n- On ChatGPT, Moisture clicked at 2.90% vs 1.32% for Duo (channel average 1.73%). Moisture had only 483 impressions this week, but it has led since launch.\n- Meta's click rate fell to 2.97% from 7.80%, on just 539 impressions, so it's too early to call.\n- Both new customers paid $129 with no discount code, which points to people finding us on their own.\n\nWhat happened\n- 2 orders, $258: 2 new customers, 0 returning, 0 tests.\n- 0 subscription orders (1 last week), 0 new reviews (2 in total), 3 new email subscribers.\n- Ad spend $283 (Meta $105, ChatGPT $178). Cost per new customer $142. Total return 0.91x.\n\nHow it compares\n- Same order count as week 3 (2 orders, $250), but both were new customers, so cost per new customer fell from $277 to $142.\n- Page views were 112, down from 134.\n\nWhat we're doing next\n- Shift ChatGPT spend toward Moisture and away from Duo.\n- Launch the science-led headline test once you approve the new budget.\n- Add UTMs so each order shows where it came from.\n\nTracking: ChatGPT conversions are not linked yet and orders carry no UTMs, so sales are not attributed by channel.\n\nCamila"
+}
