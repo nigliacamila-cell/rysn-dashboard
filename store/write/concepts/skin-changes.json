@@ -1,0 +1,14 @@
+{
+ "name": "Skin changes",
+ "match": "skin changes",
+ "angle": "User problem",
+ "order": 7,
+ "channels": "ChatGPT",
+ "hypothesis": "Speaking to what she is already noticing follows the logic of our best performer. This shows whether relevance alone earns the click.",
+ "test": "ChatGPT headline test from Dec 15: four ads, same image, only the copy changes. Campaign Test-RYSN_Launch_Clicks_US.",
+ "result": "",
+ "decision": "Open",
+ "next": "First read Dec 22. The winning headline goes to the image test.",
+ "started": "2026-12-15",
+ "updated_at": "2026-12-16"
+}

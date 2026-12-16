@@ -104,7 +104,7 @@
   document.querySelectorAll('[data-goto]').forEach((b) => b.addEventListener('click', () => { show(b.dataset.goto); document.querySelectorAll('.ry-main').forEach((m) => m.scrollIntoView({block: 'start'})); }));
   const start = (location.hash || '').slice(1);
   window.RYNAV = {show};
-  if (['start', 'overview', 'weekly', 'learnings', 'business', 'sales', 'journey', 'paid', 'organic', 'email', 'alerts', 'clarity', 'manual', 'layout'].includes(start)) show(start);
+  if (['start', 'overview', 'weekly', 'learnings', 'briefs', 'business', 'sales', 'journey', 'paid', 'organic', 'email', 'alerts', 'clarity', 'manual', 'layout'].includes(start)) show(start);
   let hiddenBeforePrint = [];
   window.addEventListener('beforeprint', () => { hiddenBeforePrint = [...document.querySelectorAll('.ry-sec[hidden]')]; hiddenBeforePrint.forEach((s) => { s.hidden = false; }); });
   window.addEventListener('afterprint', () => { hiddenBeforePrint.forEach((s) => { s.hidden = true; }); hiddenBeforePrint = []; });
@@ -195,7 +195,7 @@
   meter('m-conv', 'site_conversion', 'up', (r) => { const v = r.site_conversion || 0; return {ratio: v / TARGET.conv, fill: v >= TARGET.conv ? 'ok' : 'warn', chip: v >= TARGET.conv ? ['ok', '✓ At target'] : ['warn', '! Below 2%'], text: 'target 2%'}; });
   meter('m-visits', 'visits', 'up', (r) => { const t = prorate(TARGET.visitsPerMonth); const partial = state.since < ptDay(new Date(Date.now() - 27.9 * 864e5)); return Object.assign(pace(r.visits, t), {text: `target ${int(t)}${partial ? ' · pixel keeps 28 days' : ''}`}); });
   meter('m-spend', 'spend', 'down', (r) => {
-    const b = prorate(TARGET.spendPerMonth), q = b ? r.spend / b : 0;
+    const bud = one('budget').row, b = bud && bud.has ? bud.period : prorate(TARGET.spendPerMonth), q = b ? r.spend / b : 0;
     return {ratio: q, fill: q > 1.05 ? 'bad' : '', chip: q > 1.05 ? ['bad', '▲ Over budget'] : q < 0.6 ? ['info', '● Room to invest'] : ['ok', '✓ Within budget'], text: `budget ${usdK(b)}`};
   });
 
@@ -386,7 +386,7 @@
   bnum('b-net', 'net'); bnum('b-gross', 'gross_profit'); bnum('b-contrib', 'contribution'); bnum('b-becpa', 'be_cpa');
   const bmeter = (name, build) => dash.draw(name, (e) => { e.replaceChildren(); const {row} = bizRow(); if (!row || !row.has_costs) return; const [chip, text] = build(row); const line = el('div', 'ry-mline'); if (chip) line.append(pill(chip[0], chip[1])); line.append(el('span', '', text)); e.append(line); });
   bmeter('bm-net', (r) => [r.net >= 0 ? ['ok', '✓ Profitable'] : ['bad', '▼ Loss'], `after ${usd(r.fixed_costs, 0)} fixed costs`]);
-  bmeter('bm-gross', (r) => [null, `margin ${pct(r.gross_margin, 0)} of revenue`]);
+  bmeter('bm-gross', (r) => [r.missing_costs ? ['warn', '! Unit cost missing'] : null, r.missing_costs ? `no unit cost yet for ${r.missing_costs}` : `margin ${pct(r.gross_margin, 0)} of revenue`]);
   bmeter('bm-contrib', (r) => [r.contribution >= 0 ? ['ok', '✓ Ads pay back'] : ['warn', '! Ads not paid back'], `after ${usd(r.ad_spend, 0)} in ads`]);
   bmeter('bm-becpa', (r) => { const k = one('kpis').row; const cpa = k && k.blended_cpa; if (cpa == null || r.be_cpa == null) return [['neutral', 'No new customers yet'], 'compare with cost per new customer']; return [cpa <= r.be_cpa ? ['ok', '✓ Below break-even'] : ['bad', '▲ Above break-even'], `today ${usd(cpa)} per new customer`]; });
 

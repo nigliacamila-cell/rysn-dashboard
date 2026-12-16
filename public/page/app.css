@@ -461,3 +461,22 @@
 .rv-stars{color:#B8860B;letter-spacing:1px}
 @media (max-width:900px){.ln-body{grid-template-columns:1fr}.wk-learn{grid-template-columns:1fr}.ln-ch-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{.ry{grid-template-columns:1fr;background:#fff}.ry-side,.ry-top{display:none}.ry-sec{break-before:page}.ry-help{display:none}}
+
+/* What we can prove, next briefs */
+.pf-list{display:grid}
+.pf-row{display:grid;grid-template-columns:minmax(0,1.1fr) 132px minmax(0,1.6fr);gap:6px 18px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}
+.pf-row:first-child{border-top:0;padding-top:2px}
+.pf-q{font-size:14px;font-weight:600}
+.pf-v{font-family:"RManrope";font-weight:300;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.pf-d{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;line-height:1.45}
+.pf-d p{margin:0;flex:1 1 220px}
+.bf-sig{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.bf-sig .strong{font-variant-numeric:tabular-nums}
+.bf-live{background:var(--soft);border-radius:14px;padding:12px 14px;display:grid;gap:10px;align-content:start}
+.bf-live h4{margin:0;font-size:13px;font-weight:600}
+.bf-ev{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font-size:13px;border-top:1px solid var(--line);padding-top:8px}
+.bf-ev span{color:var(--muted)}
+.bf-q{font-size:15.5px !important;font-weight:500;line-height:1.45}
+.bf-rules{margin:0;padding-left:18px;display:grid;gap:8px;font-size:13.5px;line-height:1.5;max-width:90ch}
+.bf-txt{width:100%;min-height:180px;font-size:12.5px !important}
+@media (max-width:900px){.pf-row{grid-template-columns:1fr}}

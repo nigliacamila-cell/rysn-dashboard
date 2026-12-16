@@ -36,6 +36,7 @@ dash.loader('orders', {
       referrer: ((j.lastVisit && j.lastVisit.source) || '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, ''),
       order_index: j.customerOrderIndex != null ? Number(j.customerOrderIndex) : null,
       subscription: plan,
+      items: ((o.lineItems && o.lineItems.nodes) || []).map((l) => ({title: l.title || 'Product not read yet', qty: l.currentQuantity == null ? 1 : Number(l.currentQuantity), amount: l.discountedTotalSet ? Number(l.discountedTotalSet.shopMoney.amount) : null})),
     }; });
   },
 });
@@ -183,7 +184,7 @@ dash.calc('orders_view', {
       const origin = src ? (LABEL[src] || o.utm_source) : 'No UTM';
       const originDetail = src ? [o.utm_campaign, o.utm_content].filter(Boolean).join(' · ') : (metaDays.has(o.date) ? 'Meta reported a purchase that day' : (o.referrer ? 'arrived from ' + o.referrer : ''));
       return {order: o.order, customer: o.customer || '', date: o.date, total: o.total, units: o.units, code: o.code || '—', class: cls, shipping,
-        repeat: o.order_index != null ? o.order_index > 1 : (o.customer_orders || 1) > 1, subscription: o.subscription ? 'Yes' : 'No', plan: o.subscription || '',
+        repeat: o.order_index != null ? o.order_index > 1 : (o.customer_orders || 1) > 1, subscription: o.subscription ? 'Yes' : 'No', plan: o.subscription || '', items: o.items || [],
         origin, origin_detail: originDetail, meta_signal: metaDays.has(o.date) ? 'Yes' : 'No'};
     });
   },
@@ -360,9 +361,38 @@ dash.calc('journey_after', {
   ],
 });
 
+// A product's cost per unit: its own per-unit costs plus the ones saved for All products. null = none saved.
+const unitCostOf = (active) => (title) => {
+  const list = active.filter((c) => c.kind === 'unit' && (!c.product || c.product === 'All products' || c.product === title));
+  return list.length ? d3.sum(list, (c) => Number(c.amount) || 0) : null;
+};
+
+dash.calc('by_product', {
+  title: 'Sales by product',
+  description: 'Units and revenue per product in the period, without Test/internal. Each order\'s Shopify total is split across its products by line value, so the column adds up to Revenue. Margin per unit = revenue per unit − per-unit costs, before shipping, fees and ads. Active Shopify products with no sales show 0.',
+  inputs: ['orders_view', 'costs', 'reviews'],
+  fn: (orders, costs, reviews) => {
+    const p = dash.params();
+    const unitCost = unitCostOf(costs.filter((c) => String(c.from || '0000-00') <= p.until.slice(0, 7)));
+    const m = new Map();
+    const row = (t) => { if (!m.has(t)) m.set(t, {product: t, units: 0, orders: 0, revenue: 0}); return m.get(t); };
+    reviews.filter((r) => r.kind === 'product').forEach((r) => row(r.product));
+    orders.filter((o) => o.class !== 'Test/internal').forEach((o) => {
+      const items = o.items.length ? o.items : [{title: 'Product not read yet', qty: o.units || 1, amount: null}];
+      const base = d3.sum(items, (i) => i.amount || 0);
+      items.forEach((i) => { const r = row(i.title); r.units += i.qty; r.orders += 1; r.revenue += o.total * (base ? (i.amount || 0) / base : 1 / items.length); });
+    });
+    const total = d3.sum([...m.values()], (r) => r.revenue);
+    return [...m.values()].map((r) => {
+      const per = r.units ? r.revenue / r.units : null, c = unitCost(r.product);
+      return Object.assign(r, {share: total ? r.revenue / total : null, per_unit: per, unit_cost: c, unit_margin: per != null && c != null ? per - c : null});
+    }).sort((a, b) => b.revenue - a.revenue || a.product.localeCompare(b.product));
+  },
+});
+
 dash.calc('business', {
   title: 'Business result for the period',
-  description: 'Uses the costs saved in Manual data that apply to the period. Product costs = units × per-unit costs; per-order costs × orders; fees = revenue × %; fixed monthly costs × days ÷ 30.4. Break-even cost per customer = gross profit per order; break-even ROAS = revenue ÷ gross profit.',
+  description: 'Uses the costs saved in Manual data that apply to the period. Product costs = units of each product × its per-unit costs (a cost saved for All products applies to every unit); per-order costs × orders; fees = revenue × %; fixed monthly costs × days ÷ 30.4. Break-even cost per customer = gross profit per order; break-even ROAS = revenue ÷ gross profit.',
   inputs: ['orders_view', 'costs', 'kpis'],
   fn: (orders, costs, kpis) => {
     const p = dash.params();
@@ -372,7 +402,10 @@ dash.calc('business', {
     const days = Math.round((Date.parse(p.until + 'T00:00:00Z') - Date.parse(p.since + 'T00:00:00Z')) / 864e5) + 1;
     const active = costs.filter((c) => String(c.from || '0000-00') <= p.until.slice(0, 7));
     const sum = (kind) => d3.sum(active.filter((c) => c.kind === kind), (c) => Number(c.amount) || 0);
-    const product = units * sum('unit'), perOrder = n * sum('order'), fees = revenue * sum('percent') / 100, fixed = sum('monthly') * days / 30.4;
+    const unitCost = unitCostOf(active);
+    const lines = real.flatMap((o) => (o.items.length ? o.items : [{title: 'Product not read yet', qty: o.units || 1}]));
+    const missing = [...new Set(lines.filter((l) => l.qty > 0 && unitCost(l.title) == null).map((l) => l.title))];
+    const product = d3.sum(lines, (l) => l.qty * (unitCost(l.title) || 0)), perOrder = n * sum('order'), fees = revenue * sum('percent') / 100, fixed = sum('monthly') * days / 30.4;
     const gross = revenue - product - perOrder - fees, ads = k.spend || 0;
     const r2 = (v) => Math.round(v * 100) / 100;
     return [{
@@ -380,7 +413,7 @@ dash.calc('business', {
       product_costs: r2(product), order_costs: r2(perOrder), fees: r2(fees), gross_profit: r2(gross),
       gross_margin: revenue ? gross / revenue : null, ad_spend: r2(ads), contribution: r2(gross - ads), fixed_costs: r2(fixed), net: r2(gross - ads - fixed),
       be_cpa: n ? r2(gross / n) : null, be_roas: gross > 0 ? r2(revenue / gross) : null,
-      annual_run_rate: r2(revenue / days * 365),
+      annual_run_rate: r2(revenue / days * 365), missing_costs: missing.join(', '),
     }];
   },
 });
@@ -684,5 +717,70 @@ dash.calc('trust', {
       subs_period: real.filter((o) => o.subscription === 'Yes').length, subs_total: all.filter((o) => o.subscription).length,
       repeat_period: real.filter((o) => o.repeat).length, repeat_total: all.filter((o) => (o.order_index || 1) > 1).length,
     }];
+  },
+});
+
+/* ---------- Budget, proof and next briefs ---------- */
+
+dash.calc('budget', {
+  title: 'Ad budget for the period',
+  description: 'Daily budgets saved in Manual data, by channel and start date. A budget applies from its date until the next one saved for that channel. Period budget = the sum of every day picked.',
+  inputs: ['budgets'],
+  fn: (rows) => {
+    const p = dash.params();
+    const at = (ch, day) => { const l = rows.filter((r) => r.channel === ch && String(r.from) <= day).sort((a, b) => String(a.from).localeCompare(String(b.from))).pop(); return l ? Number(l.per_day) || 0 : 0; };
+    const latest = (ch) => at(ch, '9999-12-31');
+    const lastOn = (ch) => { const l = rows.filter((r) => r.channel === ch && Number(r.per_day) > 0).sort((a, b) => String(a.from).localeCompare(String(b.from))).pop(); return l ? Number(l.per_day) : null; };
+    let meta = 0, gpt = 0;
+    for (let d = p.since; d <= p.until; d = new Date(Date.parse(d + 'T00:00:00Z') + 864e5).toISOString().slice(0, 10)) { meta += at('Meta', d); gpt += at('ChatGPT', d); }
+    return [{has: rows.length ? 1 : 0, period: meta + gpt, meta, chatgpt: gpt, meta_now: latest('Meta'), chatgpt_now: latest('ChatGPT'), week_now: 7 * (latest('Meta') + latest('ChatGPT')), meta_last_on: lastOn('Meta')}];
+  },
+});
+
+dash.calc('proof', {
+  title: 'What we can prove so far',
+  description: 'Since launch (Nov 18), whatever dates are picked at the top. Orders without Test/internal. Cost per new customer = Meta + ChatGPT spend ÷ orders classified New. A source = a UTM that reached Shopify with the order.',
+  inputs: ['orders', 'classifications', 'meta_ads_launch', 'chatgpt_launch_all', 'angle_compare'],
+  fn: (orders, classifications, meta, gpt, angles) => {
+    const LAUNCH = '2026-11-18';
+    const cls = new Map(classifications.map((c) => [c.order, c.class]));
+    const real = orders.filter((o) => o.date >= LAUNCH && !o.test && cls.get(o.order) !== 'Test/internal');
+    const fresh = real.filter((o) => cls.get(o.order) === 'New');
+    const spend = d3.sum(meta, (r) => r.spend) + d3.sum(gpt, (r) => r.spend);
+    const second = real.filter((o) => (o.order_index || 1) > 1);
+    const firstNew = fresh.map((o) => o.date).sort()[0] || null;
+    let reorder = null;
+    if (firstNew) { const d = new Date(firstNew + 'T00:00:00Z'); d.setUTCMonth(d.getUTCMonth() + 2); reorder = d.toISOString().slice(0, 10); }
+    const g = (a) => angles.find((r) => r.channel === 'ChatGPT' && r.angle === a && r.readable === 'Yes');
+    const prob = g('User problem'), prod = g('Product');
+    return [{
+      orders: real.length, new_customers: fresh.length, to_review: real.filter((o) => !cls.get(o.order) || cls.get(o.order) === 'To review').length,
+      spend, cost_new: fresh.length ? spend / fresh.length : null, first_order: fresh.length ? d3.sum(fresh, (o) => o.total) / fresh.length : null,
+      second_orders: second.length, second_new: second.filter((o) => cls.get(o.order) === 'New').length, subs: real.filter((o) => o.subscription).length, reorder,
+      sourced: real.filter((o) => o.utm_source).length, prob_ctr: prob ? prob.ctr : null, prod_ctr: prod ? prod.ctr : null,
+    }];
+  },
+});
+
+dash.calc('angle_map', {
+  title: 'What each angle has told us',
+  description: 'Every angle a concept can take, with its spend, impressions and CTR since launch on Meta and ChatGPT. Never run = no concept with that angle has delivered there. Under 1,000 impressions reads Too early.',
+  inputs: ['concept_perf'],
+  fn: (perf) => ['User problem', 'Product', 'Science', 'Proof', 'Aspiration', 'Founder story', 'Offer'].map((angle) => {
+    const list = perf.filter((r) => r.angle === angle);
+    const side = (k) => { const imp = d3.sum(list, (r) => r[k + '_imp']), clk = d3.sum(list, (r) => r[k + '_clicks']), sp = d3.sum(list, (r) => r[k + '_spend']); return {imp, ctr: imp ? clk / imp : null, spend: sp, read: !imp ? 'Never run' : imp < 1000 ? 'Too early' : 'Readable'}; };
+    const m = side('l_meta'), g = side('l_gpt');
+    return {angle, concepts: list.map((r) => r.name).join(', '), meta_imp: m.imp, meta_ctr: m.ctr, meta_spend: m.spend, meta_read: m.read, gpt_imp: g.imp, gpt_ctr: g.ctr, gpt_spend: g.spend, gpt_read: g.read};
+  }),
+});
+
+dash.calc('brief_math', {
+  title: 'How many Meta concepts the budget can read',
+  description: 'Cost per 1,000 impressions on Meta since launch, and the days one concept needs to reach 1,000 impressions at the current Meta budget (or the last one that was on, when Meta is paused).',
+  inputs: ['meta_ads_launch', 'budget'],
+  fn: (meta, budget) => {
+    const imp = d3.sum(meta, (r) => r.impressions), sp = d3.sum(meta, (r) => r.spend), b = budget[0] || {};
+    const cpm = imp ? sp / imp * 1000 : null, day = b.meta_now || b.meta_last_on;
+    return [{cpm, per_day: day, paused: b.has && !b.meta_now ? 1 : 0, days_one: cpm && day ? cpm / day : null}];
   },
 });

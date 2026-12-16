@@ -1,0 +1,14 @@
+{
+ "name": "Body biology",
+ "match": "biology",
+ "angle": "Science",
+ "order": 8,
+ "channels": "ChatGPT",
+ "hypothesis": "Body skin was never given its own science. That is our strongest differentiator, paired with \"two-step treatment\" so she knows it is a product.",
+ "test": "ChatGPT headline test from Dec 15: four ads, same image, only the copy changes. Campaign Test-RYSN_Launch_Clicks_US.",
+ "result": "",
+ "decision": "Open",
+ "next": "First read Dec 22. The winning headline goes to the image test.",
+ "started": "2026-12-15",
+ "updated_at": "2026-12-16"
+}
