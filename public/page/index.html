@@ -11,6 +11,7 @@
     <button class="ry-nav is-on" data-nav="overview"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Overview</button>
     <button class="ry-nav" data-nav="weekly"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8 14h3"/></svg>Weekly summary</button>
     <button class="ry-nav" data-nav="learnings"><svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg>Learnings</button>
+    <button class="ry-nav" data-nav="briefs"><svg class="i" viewBox="0 0 24 24"><path d="M6 4h9l3 3v13H6z"/><path d="M9 12h6M9 16h4M12 7v0"/></svg>Next briefs</button>
     <button class="ry-nav" data-nav="business"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/></svg>Business</button>
     <button class="ry-nav" data-nav="sales"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>Sales</button>
     <button class="ry-nav" data-nav="journey"><svg class="i" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/></svg>Customer journey</button>
@@ -215,7 +216,7 @@
         </div>
         <div class="ry-kpi" id="card-spend">
           <div class="ry-kpi-top"><span class="ry-ico"><svg class="i" viewBox="0 0 24 24"><path d="M3 10v4h3l8 5V5L6 10H3z"/><path d="M17.5 9a4.5 4.5 0 0 1 0 6"/></svg></span><span class="ry-lab">Ad spend</span>
-            <span class="ry-help" tabindex="0" role="button" aria-label="About ad spend">?<span class="ry-tip" role="tooltip"><b>Meta</b> (account 1773048170400089) + <b>ChatGPT Ads</b> (Windsor, account 2540). Budget: $1,000 a month.</span></span></div>
+            <span class="ry-help" tabindex="0" role="button" aria-label="About ad spend">?<span class="ry-tip" role="tooltip"><b>Meta</b> (account 1773048170400089) + <b>ChatGPT Ads</b> (Windsor, account 2540). Budget = the daily budgets saved in Manual data, summed over the dates picked.</span></span></div>
           <div class="ry-num" data-draw="k-spend" data-source="kpis" data-field="spend" data-row="0">—</div>
           <div class="ry-meter" data-draw="m-spend"></div>
         </div>
@@ -262,6 +263,13 @@
             <div class="ry-hbars" data-draw="who-bought" data-source="orders_view">—</div>
           </div>
         </div>
+      </div>
+
+      <div class="ry-panel ry-mt" id="proof-panel" data-hide-key="proof">
+        <div class="ry-phead"><h3>What we can prove so far</h3>
+          <span class="ry-help" tabindex="0" role="button" aria-label="About this panel">?<span class="ry-tip" role="tooltip"><b>Since launch, Nov 18</b>, whatever dates are picked. Five questions the business has to answer, and how far our own data goes on each one. Orders from Shopify, spend from Meta and ChatGPT.</span></span>
+          <span class="ry-lab">Since launch</span></div>
+        <div class="pf-list" data-draw="proof" data-source="proof">—</div>
       </div>
 
       <div class="ry-panel ry-mt" id="journey-snap" data-hide-key="journey-snap">
@@ -337,7 +345,7 @@
           <input type="hidden" name="concept_id" value="">
           <label>Name<input name="name" required maxlength="40" placeholder="e.g. Moisture"></label>
           <label>Ad name words<input name="match" maxlength="120" placeholder="moisture, hydration"></label>
-          <label>Angle<select class="ry-in" name="angle"><option>User problem</option><option>Product</option><option>Aspiration</option><option>Proof</option><option>Founder story</option><option>Offer</option></select></label>
+          <label>Angle<select class="ry-in" name="angle"><option>User problem</option><option>Product</option><option>Science</option><option>Aspiration</option><option>Proof</option><option>Founder story</option><option>Offer</option></select></label>
           <label>Channels<input name="channels" maxlength="60" placeholder="Meta, ChatGPT"></label>
           <label>Decision<select class="ry-in" name="decision"><option>Open</option><option>Too early</option><option>Keep</option><option>Scale</option><option>Iterate</option><option>Fix</option><option>Replace</option><option>Stop</option></select></label>
           <label class="full">Hypothesis<textarea class="ry-in" name="hypothesis" rows="2" maxlength="400" placeholder="We believe… because…"></textarea></label>
@@ -374,6 +382,59 @@
           <div class="rv-sum" data-draw="rv-sum" data-source="trust">—</div>
           <div class="rv-list" data-draw="rv-list" data-source="reviews"></div>
         </div>
+      </div>
+    </section>
+
+    <!-- NEXT BRIEFS -->
+    <section class="ry-sec" id="briefs" hidden>
+      <div class="ry-head"><h2>Next briefs</h2><p>What our own numbers say about the next Meta concepts.</p><div class="ry-srcs"><span class="ry-src m">Meta</span><span class="ry-src g">ChatGPT Ads</span><span class="ry-tagx known">Directions: written here by Camila</span></div></div>
+
+      <div class="ry-hero" id="bf-hero" data-source="brief_math">
+        <div class="ry-hero-top"><b>Where Meta stands</b>
+          <span class="ry-help" tabindex="0" role="button" aria-label="About this read">?<span class="ry-tip" role="tooltip"><b>Since launch.</b> A concept needs 1,000 impressions before we compare it. The cost of getting there comes from what Meta has charged us so far, and it tells us how many concepts to brief at once.</span></span></div>
+        <p class="ln-take" data-draw="bf-take">—</p>
+      </div>
+
+      <div class="ry-panel" id="bf-map-panel">
+        <div class="ry-phead"><h3>What each angle has told us</h3>
+          <span class="ry-help" tabindex="0" role="button" aria-label="About the angle map">?<span class="ry-tip" role="tooltip">Click rate since launch, by angle. ChatGPT and Meta reach her in different moments, so a ChatGPT result is a reason to test on Meta, not proof it will work there.</span></span></div>
+        <div class="ry-tbl-wrap"><table data-source="angle_map" data-row-key="angle">
+          <thead><tr><th data-field="angle">Angle</th><th data-field="concepts">Concepts</th><th data-field="meta_ctr">Meta</th><th data-field="gpt_ctr">ChatGPT</th></tr></thead>
+          <tbody data-draw="bf-map"></tbody></table></div>
+      </div>
+
+      <div class="ln-bar"><h3>Directions to brief</h3><span class="ry-lab">In priority order. Each one is a question the ads have to answer, not a finished concept.</span></div>
+      <div class="ln-cards" data-draw="bf-cards" data-source="brief_directions concept_perf">—</div>
+
+      <div class="ry-panel" id="bf-rules">
+        <div class="ry-phead"><h3>Before it goes to design</h3></div>
+        <ul class="bf-rules">
+          <li><b>She comes first.</b> The hook and first line are about what she sees, does or says. Never the brand or the product.</li>
+          <li><b>One concept, one ad set, its own budget.</b> In the first round one ad took 95% of the spend, so the other two were never read.</li>
+          <li><b>Study numbers carry their source line.</b> Independently studied by Citruslabs. 28 women, ages 40–65, 8 weeks, self-assessed. Individual results vary.</li>
+          <li><b>+105% is the look of sagging, never firmness.</b></li>
+          <li><b>No discount and no invented urgency in the ad.</b> Price today: $129.</li>
+        </ul>
+      </div>
+
+      <div class="ry-panel" id="bf-form-panel">
+        <div class="ry-phead"><h3>Write a direction</h3>
+          <label class="ry-compare" style="margin-left:auto">Direction <select class="dash-select" data-draw="bf-pick" data-source="brief_directions" aria-label="Direction to edit"></select></label></div>
+        <form class="ry-form ln-form" id="brief-form">
+          <label>Name<input name="name" required maxlength="60"></label>
+          <label>Priority<input name="order" type="number" min="1" max="20" step="1" required value="5"></label>
+          <label>Angle<select class="ry-in" name="angle"><option>User problem</option><option>Product</option><option>Science</option><option>Aspiration</option><option>Proof</option><option>Founder story</option><option>Offer</option></select></label>
+          <label>Status<select class="ry-in" name="status"><option>Proposed</option><option>Waiting on a test</option><option>Briefing</option><option>In design</option><option>Live</option><option>Parked</option></select></label>
+          <label class="wide">Concepts it builds on<input name="concepts" maxlength="120" placeholder="Names from Learnings: Moisture, Mirror"></label>
+          <label class="full">Who and when<textarea class="ry-in" name="who" rows="2" maxlength="300"></textarea></label>
+          <label class="full">Why now<textarea class="ry-in" name="why" rows="2" maxlength="400"></textarea></label>
+          <label class="full">The question it answers<textarea class="ry-in" name="question" rows="2" maxlength="300"></textarea></label>
+          <label class="full">What we have<textarea class="ry-in" name="have" rows="2" maxlength="400"></textarea></label>
+          <label class="full">Watch for<textarea class="ry-in" name="watch" rows="2" maxlength="300"></textarea></label>
+          <div class="ln-actions"><button class="ry-btn" type="submit">Save direction</button><button class="ry-btn ghost" id="brief-remove" type="button" hidden>Remove direction</button></div>
+        </form>
+        <p class="ry-note" id="brief-saved" hidden>Saved. The card above shows it now.</p>
+        <p class="ry-err" id="brief-unsaved" hidden>That wasn't saved. Only editors of this page can save.</p>
       </div>
     </section>
 
@@ -414,6 +475,14 @@
               <tbody data-draw="costs-use"></tbody></table></div>
           </div>
         </div>
+      </div>
+      <div class="ry-panel" id="products-panel">
+        <div class="ry-phead"><h3>Sales by product</h3>
+          <span class="ry-help" tabindex="0" role="button" aria-label="About sales by product">?<span class="ry-tip" role="tooltip">Each Shopify order total is split across its products, so this adds up to Revenue. <b>Margin per unit</b> = revenue per unit − the per-unit costs saved for that product, before shipping, fees and ads.</span></span>
+          <button class="ry-btn ghost sm" data-goto="manual" type="button" style="margin-left:auto">Add a product cost</button></div>
+        <div class="ry-tbl-wrap"><table data-source="by_product" data-row-key="product">
+          <thead><tr><th data-field="product">Product</th><th class="n" data-field="units">Units</th><th class="n" data-field="revenue">Revenue</th><th class="n" data-field="share">Share</th><th class="n" data-field="per_unit">Per unit</th><th class="n" data-field="unit_cost">Unit cost</th><th class="n" data-field="unit_margin">Margin per unit</th></tr></thead>
+          <tbody data-draw="by-product"></tbody></table></div>
       </div>
     </section>
 
@@ -839,11 +908,12 @@
 
       <div class="ry-panel" id="costs-panel">
         <div class="ry-phead"><h3>Costs</h3>
-          <span class="ry-help" tabindex="0" role="button" aria-label="About cost types">?<span class="ry-tip" role="tooltip"><b>Per unit:</b> making one Duo (serum + oil + packaging). <b>Per order:</b> shipping, inserts, packing. <b>% of revenue:</b> payment fees. <b>Fixed per month:</b> Shopify, Klaviyo, tools, fees. "Starts" is the first month it applies.</span></span></div>
+          <span class="ry-help" tabindex="0" role="button" aria-label="About cost types">?<span class="ry-tip" role="tooltip"><b>Per unit:</b> making one unit of the product picked (formula + packaging). Save one per product. <b>Per order:</b> shipping, inserts, packing. <b>% of revenue:</b> payment fees. <b>Fixed per month:</b> Shopify, Klaviyo, tools, fees. "Starts" is the first month it applies.</span></span></div>
         <form class="ry-form" id="cost-form">
           <label class="wide">Cost<input name="name" required maxlength="80" placeholder="e.g. Duo product cost"></label>
           <label>Type<select class="ry-in" name="kind">
             <option value="unit">Per unit</option><option value="order">Per order</option><option value="percent">% of revenue</option><option value="monthly">Fixed per month</option></select></label>
+          <label id="cost-product">Product<select class="ry-in" name="product" data-draw="cost-products" data-source="by_product"><option>All products</option></select></label>
           <label>Amount ($ or %)<input name="amount" type="number" step="0.01" min="0" required></label>
           <label>Starts<input name="from" type="month" required value="2026-10"></label>
           <label class="wide">Note<input name="note" maxlength="140" placeholder="Optional"></label>
@@ -851,8 +921,25 @@
         </form>
         <p class="ry-err" id="cost-unsaved" hidden>That cost wasn't saved. Only editors of this page can save.</p>
         <div class="ry-tbl-wrap"><table data-source="costs" data-row-key="id">
-          <thead><tr><th data-field="name">Cost</th><th data-field="kind">Type</th><th class="n" data-field="amount">Amount</th><th data-field="from">Starts</th><th data-field="note">Note</th><th></th></tr></thead>
+          <thead><tr><th data-field="name">Cost</th><th data-field="kind">Type</th><th data-field="product">Product</th><th class="n" data-field="amount">Amount</th><th data-field="from">Starts</th><th data-field="note">Note</th><th></th></tr></thead>
           <tbody data-draw="costs-body"></tbody></table></div>
+      </div>
+
+      <div class="ry-panel" id="budgets-panel">
+        <div class="ry-phead"><h3>Ad budget</h3>
+          <span class="ry-help" tabindex="0" role="button" aria-label="About ad budgets">?<span class="ry-tip" role="tooltip">The daily budget approved for each channel, from its start date until the next one saved. Save 0 when a channel is paused. This page only compares against it: it never changes a budget in Meta or ChatGPT.</span></span>
+          <span class="ry-lab" data-draw="budget-now"></span></div>
+        <form class="ry-form" id="budget-form">
+          <label>Starts<input name="from" type="date" required min="2026-09-01" max="2027-12-31"></label>
+          <label>Channel<select class="ry-in" name="channel"><option>Meta</option><option>ChatGPT</option></select></label>
+          <label>$ per day<input name="per_day" type="number" step="0.01" min="0" required></label>
+          <label class="wide">Note<input name="note" maxlength="140" placeholder="Optional"></label>
+          <div><button class="ry-btn" type="submit">Save budget</button></div>
+        </form>
+        <p class="ry-err" id="budget-unsaved" hidden>That budget wasn't saved. Only editors of this page can save.</p>
+        <div class="ry-tbl-wrap"><table data-source="budgets" data-row-key="id">
+          <thead><tr><th data-field="from">Starts</th><th data-field="channel">Channel</th><th class="n" data-field="per_day">Per day</th><th data-field="note">Note</th><th></th></tr></thead>
+          <tbody data-draw="budgets-body"></tbody></table></div>
       </div>
 
       <div class="ry-panel" id="signals-panel">
@@ -897,3 +984,4 @@
 <script src="app4.js"></script>
 <script src="app5.js"></script>
 <script src="pm.js"></script>
+<script src="app6.js"></script>

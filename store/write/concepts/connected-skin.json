@@ -1,0 +1,14 @@
+{
+ "name": "Connected skin",
+ "match": "connected skin",
+ "angle": "Science",
+ "order": 9,
+ "channels": "ChatGPT",
+ "hypothesis": "\"Your skin is connected\" introduces whole-skin care. Without context people may read it in different ways, so the results decide.",
+ "test": "ChatGPT headline test from Dec 15: four ads, same image, only the copy changes. Campaign Test-RYSN_Launch_Clicks_US.",
+ "result": "",
+ "decision": "Open",
+ "next": "First read Dec 22. The winning headline goes to the image test.",
+ "started": "2026-12-15",
+ "updated_at": "2026-12-16"
+}

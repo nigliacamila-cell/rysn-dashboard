@@ -147,7 +147,9 @@
       p.append(pill(s.status === 'ACTIVE' ? 'ok' : 'warn', (s.status === 'ACTIVE' ? '✓ ' : '! ') + (s.status || 'Unknown').toLowerCase()));
       let stage = 'Meta does not report a learning stage for this ad set right now.';
       if (s.learning) { try { const L = JSON.parse(s.learning); stage = 'Learning stage: ' + (L.status || 'unknown').toLowerCase().replace(/_/g, ' ') + (L.conversions != null ? `, ${L.conversions} conversions counted` : ''); } catch (err) { /* keep default */ } }
-      e.append(p, el('p', 'ry-lab', stage), el('p', 'ry-lab', 'At $15/day no event leaves learning; the proposal to Rosalyn is ~$33/day in the same ad set, inside $1,000/month.'));
+      e.append(p, el('p', 'ry-lab', stage));
+      const b = window.RYH.one('budget').row;
+      if (b && b.has) e.append(el('p', 'ry-lab', b.meta_now ? `Current budget: ${usd(b.meta_now, 0)} a day.` : 'Meta is paused: no daily budget is on. Next concepts are in Next briefs.'));
     });
   });
   dash.draw('manual-body', (tb) => {
@@ -329,7 +331,7 @@
     const v = (n) => f.elements[n].value;
     const amount = Number(v('amount'));
     if (!v('name').trim() || !(amount >= 0) || !/^\d{4}-\d{2}$/.test(v('from'))) return;
-    addRow('data/rysn/costs', {name: v('name').trim(), kind: v('kind'), amount, from: v('from'), note: v('note').trim()}, 'cost-unsaved', f);
+    addRow('data/rysn/costs', {name: v('name').trim(), kind: v('kind'), product: v('kind') === 'unit' ? v('product') || 'All products' : '', amount, from: v('from'), note: v('note').trim()}, 'cost-unsaved', f);
   }));
   document.querySelectorAll('#signal-form').forEach((f) => f.addEventListener('submit', (ev) => {
     ev.preventDefault();
@@ -340,12 +342,12 @@
   }));
   dash.draw('costs-body', (tb) => {
     const d = dash.data('costs'); tb.replaceChildren();
-    if (d.status !== 'ok') { emptyRow(tb, 6, d.status === 'error' ? "Couldn't load costs." : 'Loading…'); return; }
-    if (!d.data.length) { emptyRow(tb, 6, 'No costs yet. Start with the product cost per Duo and shipping per order.'); return; }
+    if (d.status !== 'ok') { emptyRow(tb, 7, d.status === 'error' ? "Couldn't load costs." : 'Loading…'); return; }
+    if (!d.data.length) { emptyRow(tb, 7, 'No costs yet. Start with the product cost per Duo and shipping per order.'); return; }
     [...d.data].sort((a, b) => String(a.kind).localeCompare(String(b.kind))).forEach((c) => {
       const tr = el('tr'); tr.dataset.key = c.id;
       const rm = el('td', 'n'); const b = el('button', 'ry-btn ghost sm', 'Remove'); b.setAttribute('aria-label', 'Remove ' + c.name); b.addEventListener('click', () => removeRow('data/rysn/costs/' + c.id, 'cost-unsaved')); rm.append(b);
-      tr.append(el('td', 'strong', c.name), el('td', '', KIND[c.kind] || c.kind), el('td', 'n', c.kind === 'percent' ? Number(c.amount) + '%' : usd(Number(c.amount))), el('td', '', c.from || '—'), el('td', 'ry-lab', c.note || ''), rm);
+      tr.append(el('td', 'strong', c.name), el('td', '', KIND[c.kind] || c.kind), el('td', '', c.kind === 'unit' ? c.product || 'All products' : '—'), el('td', 'n', c.kind === 'percent' ? Number(c.amount) + '%' : usd(Number(c.amount))), el('td', '', c.from || '—'), el('td', 'ry-lab', c.note || ''), rm);
       tb.append(tr);
     });
   });
