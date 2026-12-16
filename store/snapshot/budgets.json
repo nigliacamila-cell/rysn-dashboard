@@ -1,0 +1,35 @@
+[
+ {
+  "from": "2026-11-16",
+  "note": "Launch ad set",
+  "channel": "Meta",
+  "per_day": 15,
+  "saved_at": "2026-12-16",
+  "id": "2026-11-16-meta"
+ },
+ {
+  "from": "2026-11-18",
+  "note": "Launch campaign",
+  "channel": "ChatGPT",
+  "per_day": 25,
+  "saved_at": "2026-12-16",
+  "id": "2026-11-18-chatgpt"
+ },
+ {
+  "from": "2026-12-15",
+  "note": "+$25 a day for the headline test",
+  "channel": "ChatGPT",
+  "per_day": 50,
+  "saved_at": "2026-12-16",
+  "id": "2026-12-15-chatgpt"
+ },
+ {
+  "from": "2026-12-16",
+  "note": "Paused for a few days. Budget unchanged.",
+  "paused": true,
+  "channel": "Meta",
+  "per_day": 15,
+  "saved_at": "2026-12-16",
+  "id": "2026-12-16-meta"
+ }
+]

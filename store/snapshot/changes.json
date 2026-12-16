@@ -43,5 +43,32 @@
   "channel": "Meta",
   "saved_at": "2026-12-06",
   "id": "2026-12-04-purchase"
+ },
+ {
+  "date": "2026-12-15",
+  "type": "Budget",
+  "title": "ChatGPT budget to $50/day",
+  "detail": "$25 for the Moisture control and $25 for the headline test. Approved by Rosalyn on Dec 14.",
+  "channel": "ChatGPT",
+  "saved_at": "2026-12-16",
+  "id": "2026-12-15-gpt-budget"
+ },
+ {
+  "date": "2026-12-15",
+  "type": "New ads",
+  "title": "Headline test starts",
+  "detail": "Four headlines, same image: Moisturizer stopped, Skin changes, Body biology, Connected skin. Duo and Sleeveless paused; Moisture stays as control.",
+  "channel": "ChatGPT",
+  "saved_at": "2026-12-16",
+  "id": "2026-12-15-gpt-headlines"
+ },
+ {
+  "date": "2026-12-15",
+  "type": "Paused ads",
+  "title": "Meta paused for a few days",
+  "detail": "Temporary pause. The $15/day budget stays the same.",
+  "channel": "Meta",
+  "saved_at": "2026-12-16",
+  "id": "2026-12-15-meta-paused"
  }
 ]

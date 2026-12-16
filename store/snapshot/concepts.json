@@ -15,6 +15,36 @@
   "id": "approach"
  },
  {
+  "name": "Body biology",
+  "next": "First read Dec 22. The winning headline goes to the image test.",
+  "test": "ChatGPT headline test from Dec 15: four ads, same image, only the copy changes. Campaign Test-RYSN_Launch_Clicks_US.",
+  "angle": "Science",
+  "match": "biology",
+  "order": 8,
+  "result": "",
+  "started": "2026-12-15",
+  "channels": "ChatGPT",
+  "decision": "Open",
+  "hypothesis": "Body skin was never given its own science. That is our strongest differentiator, paired with \"two-step treatment\" so she knows it is a product.",
+  "updated_at": "2026-12-16",
+  "id": "body-biology"
+ },
+ {
+  "name": "Connected skin",
+  "next": "First read Dec 22. The winning headline goes to the image test.",
+  "test": "ChatGPT headline test from Dec 15: four ads, same image, only the copy changes. Campaign Test-RYSN_Launch_Clicks_US.",
+  "angle": "Science",
+  "match": "connected skin",
+  "order": 9,
+  "result": "",
+  "started": "2026-12-15",
+  "channels": "ChatGPT",
+  "decision": "Open",
+  "hypothesis": "\"Your skin is connected\" introduces whole-skin care. Without context people may read it in different ways, so the results decide.",
+  "updated_at": "2026-12-16",
+  "id": "connected-skin"
+ },
+ {
   "name": "Duo",
   "next": "",
   "test": "ChatGPT 'RYSN Body Renewal Duo'.",
@@ -58,6 +88,36 @@
   "hypothesis": "She already 'just puts more moisturizer on'. Naming that resignation (more moisture isn't what mid-life skin is missing) stops her because it is her own routine.",
   "updated_at": "2026-12-06",
   "id": "moisture"
+ },
+ {
+  "name": "Moisturizer stopped",
+  "next": "First read Dec 22. The winning headline goes to the image test.",
+  "test": "ChatGPT headline test from Dec 15: four ads, same image, only the copy changes. Campaign Test-RYSN_Launch_Clicks_US.",
+  "angle": "User problem",
+  "match": "moisturizer stopped",
+  "order": 6,
+  "result": "",
+  "started": "2026-12-15",
+  "channels": "ChatGPT",
+  "decision": "Open",
+  "hypothesis": "The moisturizer angle won the first test. A new headline on the same problem tells us if the problem wins, or only that one line.",
+  "updated_at": "2026-12-16",
+  "id": "moisturizer-stopped"
+ },
+ {
+  "name": "Skin changes",
+  "next": "First read Dec 22. The winning headline goes to the image test.",
+  "test": "ChatGPT headline test from Dec 15: four ads, same image, only the copy changes. Campaign Test-RYSN_Launch_Clicks_US.",
+  "angle": "User problem",
+  "match": "skin changes",
+  "order": 7,
+  "result": "",
+  "started": "2026-12-15",
+  "channels": "ChatGPT",
+  "decision": "Open",
+  "hypothesis": "Speaking to what she is already noticing follows the logic of our best performer. This shows whether relevance alone earns the click.",
+  "updated_at": "2026-12-16",
+  "id": "skin-changes"
  },
  {
   "name": "Sleeveless",

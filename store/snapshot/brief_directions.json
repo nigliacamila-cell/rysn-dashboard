@@ -1,0 +1,58 @@
+[
+ {
+  "who": "The Comparison Shopper: at night on the sofa, reading reviews before she spends, with another tab open.",
+  "why": "No proof ad has run on either channel, and we have an independent study and 5-star reviews we are not using in ads.",
+  "have": "Citruslabs study: 28 women, 8 weeks. Approved briefs: A2-E1 and A2-E2.",
+  "name": "Proof she can check",
+  "angle": "Proof",
+  "order": 3,
+  "watch": "Open with her doubt, not with the number. The labels for +101% and +81% differ between our documents: confirm them in the Citruslabs report first.",
+  "status": "Proposed",
+  "concepts": "",
+  "question": "Before a $129 first purchase, does a measured result settle the doubt better than naming the problem?",
+  "updated_at": "2026-12-16",
+  "id": "measured-proof"
+ },
+ {
+  "who": "The Quiet Avoider: the pause at the closet in the morning, the cardigan before she has decided anything.",
+  "why": "It got 3% of the Meta spend and one of the two purchases Meta reported. Its click rate is below the channel so far, but on 600 impressions neither number proves anything. It was never given a fair test.",
+  "have": "Her words: \"I have not worn anything sleeveless in three years.\" Approved briefs: A6-E1 and A6-E2.",
+  "name": "Mirror, with its own budget",
+  "angle": "User problem",
+  "order": 2,
+  "watch": "Describe the gesture, never diagnose her. Give it its own ad set, or the budget goes to another ad again.",
+  "status": "Proposed",
+  "concepts": "Mirror",
+  "question": "Does recognizing her own gesture, before any product, bring buyers and not only clicks?",
+  "updated_at": "2026-12-16",
+  "id": "mirror-fair-test"
+ },
+ {
+  "who": "The Frustrated Loyalist: same lotion for years. After the evening shower, putting it on again.",
+  "why": "The angle with the most evidence. It leads on ChatGPT, but on Meta it has only run as one ad, so we know the problem works and not which way in works best.",
+  "have": "Her words: \"no matter how much I moisturize, it doesn't make a difference.\" Earlier briefs to start from: A3 and A9.",
+  "name": "More moisturizer, new way in",
+  "angle": "User problem",
+  "order": 1,
+  "watch": "Never blame her or her lotion. \"Years of moisturizing. Same arms.\" is already taken by a competitor: our part is the why.",
+  "status": "Proposed",
+  "concepts": "Moisture, Moisturizer stopped",
+  "question": "Does she stop for the routine that no longer works, or for the explanation of what changed?",
+  "updated_at": "2026-12-16",
+  "id": "moisture-second-door"
+ },
+ {
+  "who": "The Bar Moment: she sees herself in daylight, or in a photo someone else took.",
+  "why": "It is in the ChatGPT headline test now. If it holds up on Dec 22, it earns a Meta version.",
+  "have": "Her words: \"It's better in my bathroom lighting, but that's not where most people see me!\"",
+  "name": "As your skin changes",
+  "angle": "User problem",
+  "order": 4,
+  "watch": "Wait for the Dec 22 read before briefing. On Meta the image has to carry the moment: the headline alone is broad.",
+  "status": "Waiting on a test",
+  "concepts": "Skin changes",
+  "question": "Is naming the change enough to stop her, or does she need the problem spelled out?",
+  "updated_at": "2026-12-16",
+  "id": "skin-changes-meta"
+ }
+]
