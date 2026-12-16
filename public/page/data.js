@@ -724,16 +724,17 @@ dash.calc('trust', {
 
 dash.calc('budget', {
   title: 'Ad budget for the period',
-  description: 'Daily budgets saved in Manual data, by channel and start date. A budget applies from its date until the next one saved for that channel. Period budget = the sum of every day picked.',
+  description: 'Daily budgets saved in Manual data, by channel and start date. A budget applies from its date until the next one saved for that channel. A channel can be marked paused and keep its budget. Period budget = the sum of every day picked.',
   inputs: ['budgets'],
   fn: (rows) => {
     const p = dash.params();
     const at = (ch, day) => { const l = rows.filter((r) => r.channel === ch && String(r.from) <= day).sort((a, b) => String(a.from).localeCompare(String(b.from))).pop(); return l ? Number(l.per_day) || 0 : 0; };
     const latest = (ch) => at(ch, '9999-12-31');
     const lastOn = (ch) => { const l = rows.filter((r) => r.channel === ch && Number(r.per_day) > 0).sort((a, b) => String(a.from).localeCompare(String(b.from))).pop(); return l ? Number(l.per_day) : null; };
+    const paused = (ch) => { const l = rows.filter((r) => r.channel === ch).sort((a, b) => String(a.from).localeCompare(String(b.from))).pop(); return l && l.paused ? 1 : 0; };
     let meta = 0, gpt = 0;
     for (let d = p.since; d <= p.until; d = new Date(Date.parse(d + 'T00:00:00Z') + 864e5).toISOString().slice(0, 10)) { meta += at('Meta', d); gpt += at('ChatGPT', d); }
-    return [{has: rows.length ? 1 : 0, period: meta + gpt, meta, chatgpt: gpt, meta_now: latest('Meta'), chatgpt_now: latest('ChatGPT'), week_now: 7 * (latest('Meta') + latest('ChatGPT')), meta_last_on: lastOn('Meta')}];
+    return [{has: rows.length ? 1 : 0, period: meta + gpt, meta, chatgpt: gpt, meta_now: latest('Meta'), chatgpt_now: latest('ChatGPT'), week_now: 7 * (latest('Meta') + latest('ChatGPT')), meta_last_on: lastOn('Meta'), meta_paused: paused('Meta'), chatgpt_paused: paused('ChatGPT')}];
   },
 });
 
@@ -781,6 +782,6 @@ dash.calc('brief_math', {
   fn: (meta, budget) => {
     const imp = d3.sum(meta, (r) => r.impressions), sp = d3.sum(meta, (r) => r.spend), b = budget[0] || {};
     const cpm = imp ? sp / imp * 1000 : null, day = b.meta_now || b.meta_last_on;
-    return [{cpm, per_day: day, paused: b.has && !b.meta_now ? 1 : 0, days_one: cpm && day ? cpm / day : null}];
+    return [{cpm, per_day: day, paused: b.has && (b.meta_paused || !b.meta_now) ? 1 : 0, days_one: cpm && day ? cpm / day : null}];
   },
 });

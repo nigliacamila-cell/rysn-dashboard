@@ -927,12 +927,13 @@
 
       <div class="ry-panel" id="budgets-panel">
         <div class="ry-phead"><h3>Ad budget</h3>
-          <span class="ry-help" tabindex="0" role="button" aria-label="About ad budgets">?<span class="ry-tip" role="tooltip">The daily budget approved for each channel, from its start date until the next one saved. Save 0 when a channel is paused. This page only compares against it: it never changes a budget in Meta or ChatGPT.</span></span>
+          <span class="ry-help" tabindex="0" role="button" aria-label="About ad budgets">?<span class="ry-tip" role="tooltip">The daily budget approved for each channel, from its start date until the next one saved. If a channel is paused, keep its budget and pick Paused. This page only compares against it: it never changes a budget in Meta or ChatGPT.</span></span>
           <span class="ry-lab" data-draw="budget-now"></span></div>
         <form class="ry-form" id="budget-form">
           <label>Starts<input name="from" type="date" required min="2026-09-01" max="2027-12-31"></label>
           <label>Channel<select class="ry-in" name="channel"><option>Meta</option><option>ChatGPT</option></select></label>
           <label>$ per day<input name="per_day" type="number" step="0.01" min="0" required></label>
+          <label>Status<select class="ry-in" name="status"><option>On</option><option>Paused</option></select></label>
           <label class="wide">Note<input name="note" maxlength="140" placeholder="Optional"></label>
           <div><button class="ry-btn" type="submit">Save budget</button></div>
         </form>

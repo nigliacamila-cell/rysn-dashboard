@@ -149,7 +149,7 @@
       if (s.learning) { try { const L = JSON.parse(s.learning); stage = 'Learning stage: ' + (L.status || 'unknown').toLowerCase().replace(/_/g, ' ') + (L.conversions != null ? `, ${L.conversions} conversions counted` : ''); } catch (err) { /* keep default */ } }
       e.append(p, el('p', 'ry-lab', stage));
       const b = window.RYH.one('budget').row;
-      if (b && b.has) e.append(el('p', 'ry-lab', b.meta_now ? `Current budget: ${usd(b.meta_now, 0)} a day.` : 'Meta is paused: no daily budget is on. Next concepts are in Next briefs.'));
+      if (b && b.has) e.append(el('p', 'ry-lab', `${b.meta_paused ? 'Paused for now. Budget stays at' : 'Current budget:'} ${usd(b.meta_now, 0)} a day.`));
     });
   });
   dash.draw('manual-body', (tb) => {

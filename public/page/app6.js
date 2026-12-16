@@ -44,7 +44,7 @@
   document.querySelectorAll('#cost-form').forEach((f) => { const k = f.elements.kind; const sync = () => document.querySelectorAll('#cost-product').forEach((l) => { l.hidden = k.value !== 'unit'; }); k.addEventListener('change', sync); sync(); });
 
   /* ---------- Manual data: ad budget ---------- */
-  dash.draw('budget-now', (e) => { const {row: b} = one('budget'); e.textContent = b && b.has ? `Now: Meta ${b.meta_now ? usd(b.meta_now, 0) + ' a day' : 'paused'} · ChatGPT ${usd(b.chatgpt_now, 0)} a day · ${usd(b.week_now, 0)} a week` : ''; });
+  dash.draw('budget-now', (e) => { const {row: b} = one('budget'); e.textContent = b && b.has ? `Now: Meta ${usd(b.meta_now, 0)} a day${b.meta_paused ? ' (paused)' : ''} · ChatGPT ${usd(b.chatgpt_now, 0)} a day${b.chatgpt_paused ? ' (paused)' : ''} · ${usd(b.week_now, 0)} a week` : ''; });
   dash.draw('budgets-body', (tb) => {
     const d = dash.data('budgets'); tb.replaceChildren();
     if (d.status !== 'ok') { emptyRow(tb, 5, d.status === 'error' ? "Couldn't load budgets." : 'Loading…'); return; }
@@ -52,7 +52,7 @@
     [...d.data].sort((a, b) => String(b.from).localeCompare(String(a.from))).forEach((r) => {
       const tr = el('tr'), rm = el('td', 'n'), b = el('button', 'ry-btn ghost sm', 'Remove'); b.type = 'button'; b.setAttribute('aria-label', `Remove ${r.channel} budget from ${r.from}`);
       b.addEventListener('click', remove('data/rysn/budgets/' + r.id, 'budget-unsaved')); rm.append(b);
-      tr.append(el('td', '', fmtDate(r.from)), el('td', 'strong', r.channel), el('td', 'n', Number(r.per_day) ? usd(Number(r.per_day)) : 'Paused'), el('td', 'ry-lab', r.note || ''), rm); tb.append(tr);
+      tr.append(el('td', '', fmtDate(r.from)), el('td', 'strong', r.channel), el('td', 'n', usd(Number(r.per_day)) + (r.paused ? ' · paused' : '')), el('td', 'ry-lab', r.note || ''), rm); tb.append(tr);
     });
   });
   document.querySelectorAll('#budget-form').forEach((f) => f.addEventListener('submit', async (ev) => {
@@ -60,7 +60,7 @@
     const v = (k) => String(f.elements[k].value || '').trim(), per = Number(v('per_day'));
     if (!/^\d{4}-\d{2}-\d{2}$/.test(v('from')) || !(per >= 0)) return;
     let ok = true;
-    try { const db = await useDb(); await db.doc(`data/rysn/budgets/${v('from')}-${v('channel').toLowerCase()}`).set({from: v('from'), channel: v('channel'), per_day: per, note: v('note'), saved_at: new Date().toISOString()}); } catch (e) { ok = false; }
+    try { const db = await useDb(); await db.doc(`data/rysn/budgets/${v('from')}-${v('channel').toLowerCase()}`).set({from: v('from'), channel: v('channel'), per_day: per, paused: v('status') === 'Paused', note: v('note'), saved_at: new Date().toISOString()}); } catch (e) { ok = false; }
     flag('budget-unsaved', ok);
     if (ok) { f.elements.per_day.value = ''; f.elements.note.value = ''; }
   }));
@@ -73,7 +73,7 @@
     e.replaceChildren();
     const t = (s) => e.append(document.createTextNode(s)), hl = (s) => e.append(el('mark', 'ry-hl', s));
     const onMeta = rowsOf('concept_perf').filter((c) => c.l_meta_imp > 0), read = onMeta.filter((c) => c.l_meta_imp >= 1000);
-    if (m.paused) { t('Meta is '); hl('paused'); t(', so this is the moment to choose what goes back in. '); }
+    if (m.paused) { t('Meta is '); hl('paused for now'); t(', so this is the moment to choose what goes in next. '); }
     if (onMeta.length) { t('So far '); hl(`${read.length} of ${onMeta.length} concepts`); t(` ${read.length === 1 ? 'has' : 'have'} enough impressions to read${read.length ? ` (${read.map((c) => c.name).join(', ')})` : ''}. `); }
     if (m.cpm && m.days_one) { t('Reading one new concept costs about '); hl(usd(m.cpm, 0)); t(`: ${Math.ceil(m.days_one)} days at ${usd(m.per_day, 0)} a day. Two concepts take twice that, so brief few and different.`); }
   });

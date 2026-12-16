@@ -1,7 +1,8 @@
 {
  "from": "2026-12-16",
  "channel": "Meta",
- "per_day": 0,
- "note": "Ad set paused",
- "saved_at": "2026-12-16"
+ "per_day": 15,
+ "note": "Paused for a few days. Budget unchanged.",
+ "saved_at": "2026-12-16",
+ "paused": true
 }
