@@ -1,0 +1,101 @@
+{
+ "week_start": "2026-12-14",
+ "week_end": "2026-12-20",
+ "written_at": "2026-12-21T09:38:59.947Z",
+ "stage": "Launch · week 5",
+ "headline": "ChatGPT logged its first sale; Moisture still beats the new headlines",
+ "tested": [
+  "Four science headlines on ChatGPT vs Moisture; Duo and Sleeveless paused.",
+  "ChatGPT budget to $50/day; Meta paused Dec 15-16, then resumed."
+ ],
+ "learned": [
+  "Moisture control clicked 3.33% vs ChatGPT's 1.83%, on 871 impressions.",
+  "New headlines averaged 1.25% on 2,002 impressions; too early to call.",
+  "ChatGPT reported its first sale: $110, matching new order #1011."
+ ],
+ "revenue": 252.26,
+ "orders": 2,
+ "kpis": [
+  {
+   "label": "Orders",
+   "value": "2",
+   "delta": "+0",
+   "good": null,
+   "target": "",
+   "progress": 0
+  },
+  {
+   "label": "Revenue",
+   "value": "$252",
+   "delta": "-$6",
+   "good": null,
+   "target": "",
+   "progress": 0
+  },
+  {
+   "label": "New customers",
+   "value": "1",
+   "delta": "-1",
+   "good": null,
+   "target": "",
+   "progress": 0
+  },
+  {
+   "label": "Subscription orders",
+   "value": "1",
+   "delta": "+1",
+   "good": true,
+   "target": "",
+   "progress": 0
+  },
+  {
+   "label": "Reviews",
+   "value": "3",
+   "delta": "+1",
+   "good": true,
+   "target": "",
+   "progress": 0
+  },
+  {
+   "label": "Cost per new customer",
+   "value": "$426",
+   "delta": "+$282",
+   "good": null,
+   "target": "",
+   "progress": 0
+  },
+  {
+   "label": "Ad spend",
+   "value": "$426",
+   "delta": "+$139",
+   "good": null,
+   "target": "$230 a week",
+   "progress": 1.85
+  },
+  {
+   "label": "Total return",
+   "value": "0.59x",
+   "delta": "-0.31x",
+   "good": null,
+   "target": "",
+   "progress": 0
+  }
+ ],
+ "wins": [
+  "ChatGPT reported its first sale, matching order #1011 ($110).",
+  "New 5-star review from an 83-year-old customer; 3 total.",
+  "1 new subscription order: Body Renewal Duo, $110."
+ ],
+ "watch": [
+  "Cost per new customer rose to $426 from $144.",
+  "Ad spend $426, above $230 weekly, after ChatGPT went to $50/day.",
+  "ChatGPT spent $2 Friday; the weekly cap still pauses delivery."
+ ],
+ "next": [
+  "First headline read once each ad passes 1,000 impressions.",
+  "Keep Moisture as control; it clicks 3.33%.",
+  "Add UTMs; 0 of 2 orders carried a source."
+ ],
+ "tracking": "ChatGPT sales now report back; orders still carry no UTMs.",
+ "email_text": "Hi Rosalyn,\n\nWeek 5 since launch: we're still building our baseline.\n\nWhat we tested\n- ChatGPT: four science-led headlines (Moisturizer stopped, Skin changes, Body biology, Connected skin) against Moisture as the control. Duo and Sleeveless were paused.\n- ChatGPT budget went to $50/day from Dec 15. Meta paused Dec 15 and 16, then came back on Moisture.\n\nWhat we learned\n- Moisture is still the strongest ad: 3.33% click rate vs 1.83% for ChatGPT overall, on 871 impressions.\n- The four new headlines averaged 1.25% on 2,002 impressions together. Each one is still under 1,000 impressions, so it's too early to call a winner.\n- ChatGPT reported its first sale: $110 on Dec 17 from the Moisture ad, which matches our new subscription order that day.\n- A new 5-star review from an 83-year-old customer who spent years in the Hawaii sun and uses the Duo on her chest.\n\nWhat happened\n- 2 orders, $252: 1 new customer, 1 returning, 0 tests.\n- 1 subscription order, 1 new review (3 in total), 4 new email subscribers through Dec 17.\n- Ad spend $426 (ChatGPT $325, Meta $101). Cost per new customer $426. Total return 0.59x.\n\nHow it compares\n- Orders are steady at 2 a week since week 3 ($250, $258, now $252).\n- Spend rose from $288 with the new ChatGPT budget and we had one new customer instead of two, so cost per new customer went from $144 to $426. That's normal while the test is learning.\n- Page views were 135, up from 109.\n\nWhat we're doing next\n- First read of the headline test this week, once each ad reaches 1,000 impressions.\n- Keep Moisture running as the control.\n- Add UTMs so every order shows where it came from.\n\nTracking: ChatGPT sales now report back; orders still carry no UTMs.\n\nCamila"
+}
