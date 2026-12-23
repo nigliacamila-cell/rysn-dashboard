@@ -24,6 +24,8 @@ export default async function handler(req, res) {
       if (!canView(req)) return send(res, 401, {error: 'locked'});
       const [coll] = split(req.query.path || '');
       if (!ok(coll)) return send(res, 400, {error: 'Bad path'});
+      // Feedback answers are private: the view password can't read them (see api/feedback.js).
+      if (coll === 'data/rysn/feedback' && !canEdit(req)) return send(res, 403, {error: 'Only editors can read the answers'});
       let rows = await listRows(coll);
       return send(res, 200, {rows});
     }

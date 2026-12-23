@@ -3,7 +3,7 @@
    unchanged; only where the data comes from is different (our /api instead of connectors). */
 (function () {
   const PAGE = '/page/';
-  const FILES_CSS = ['app.css', 'pm.css'];
+  const FILES_CSS = ['app.css', 'pm.css', 'feedback.css'];
   const keys = {
     get view() { return localStorage.getItem('rysn_view_key') || ''; },
     get edit() { return localStorage.getItem('rysn_edit_key') || ''; },

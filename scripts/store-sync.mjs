@@ -22,7 +22,8 @@ async function req(p, init) {
 async function exportAll() {
   const rows = await req('/store?select=coll,id,data&coll=like.data%2Frysn%2F*&order=coll,id&limit=10000', {headers: headers()});
   const by = {};
-  rows.forEach((r) => { const c = r.coll.split('/')[2]; (by[c] = by[c] || []).push(Object.assign({}, r.data, {id: r.id})); });
+  // Feedback answers stay in Supabase: they are private and git history is forever.
+  rows.filter((r) => r.coll !== 'data/rysn/feedback').forEach((r) => { const c = r.coll.split('/')[2]; (by[c] = by[c] || []).push(Object.assign({}, r.data, {id: r.id})); });
   const dir = 'store/snapshot';
   fs.mkdirSync(dir, {recursive: true});
   fs.readdirSync(dir).filter((f) => f.endsWith('.json')).forEach((f) => { if (!by[f.slice(0, -5)]) fs.unlinkSync(path.join(dir, f)); });

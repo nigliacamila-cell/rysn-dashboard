@@ -8,7 +8,7 @@
     ['start', 'Start here', 'section'], ['weekly', 'Weekly summary', 'section'], ['learnings', 'Learnings', 'section'], ['briefs', 'Next briefs', 'section'],
     ['business', 'Business', 'section'], ['sales', 'Sales', 'section'], ['journey', 'Customer journey', 'section'],
     ['paid', 'Paid media', 'section'], ['organic', 'Organic social', 'section'], ['email', 'Email', 'section'],
-    ['alerts', 'Alerts', 'section'], ['clarity', 'Clarity', 'section'], ['manual', 'Manual data', 'section'],
+    ['alerts', 'Alerts', 'section'], ['clarity', 'Clarity', 'section'], ['manual', 'Manual data', 'section'], ['feedback', 'Feedback', 'section'],
     ['pace', 'Toward $100k in 2027 (Business)', 'panel'], ['trust', 'Reviews, subscriptions, repeat (Overview)', 'panel'],
     ['proof', 'What we can prove so far (Overview)', 'panel'], ['phase', 'Launch curve (Overview)', 'panel'], ['journey-snap', 'Customer journey at a glance (Overview)', 'panel'],
   ];
