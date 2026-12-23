@@ -3,11 +3,13 @@
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="pm.css">
 <link rel="stylesheet" href="feedback.css">
+<link rel="stylesheet" href="where.css">
 <div class="ry" id="ry">
   <nav class="ry-side" aria-label="Sections">
     <div class="ry-brand"><img src="/_blob/85ea937097926e35bbc65ac418b299df" alt="RYSN" width="64" height="64"></div>
     <div class="ry-brand-sub">Body Renewal Duo launch</div>
     <button class="ry-nav ry-nav-start" data-nav="start"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".8"/></svg>Start here</button>
+    <button class="ry-nav" data-nav="where"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.3"/></svg>Where we're at</button>
     <div class="ry-group">Performance</div>
     <button class="ry-nav is-on" data-nav="overview"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Overview</button>
     <button class="ry-nav" data-nav="weekly"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8 14h3"/></svg>Weekly summary</button>
@@ -159,6 +161,12 @@
         <div><span class="st-ic"><svg class="i" viewBox="0 0 24 24"><path d="M6 4h9l3 3v13H6z"/><path d="M9 11h6M9 15h6"/></svg></span><b>Read for the stage</b><span>Launch numbers vs our own curve</span></div>
         <div><span class="st-ic"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><b>Read-only</b><span>No change without Camila's OK</span></div>
       </div>
+    </section>
+
+    <!-- WHERE WE'RE AT -->
+    <section class="ry-sec" id="where" hidden>
+      <div class="ry-head"><h2>Where we're at</h2><p>What we're working toward, what we've done and learned, and what comes next.</p></div>
+      <div class="wh" id="wh-body"><p class="ry-empty">Loading…</p></div>
     </section>
 
     <!-- OVERVIEW -->
@@ -1008,3 +1016,4 @@
 <script src="pm.js"></script>
 <script src="app6.js"></script>
 <script src="feedback.js"></script>
+<script src="where.js"></script>

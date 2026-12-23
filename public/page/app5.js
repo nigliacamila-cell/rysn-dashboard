@@ -5,7 +5,7 @@
 
   /* ---------- Layout: sections and panels Camila can hide and show ---------- */
   const LAYOUT_ITEMS = [
-    ['start', 'Start here', 'section'], ['weekly', 'Weekly summary', 'section'], ['learnings', 'Learnings', 'section'], ['briefs', 'Next briefs', 'section'],
+    ['start', 'Start here', 'section'], ['where', 'Where we\'re at', 'section'], ['weekly', 'Weekly summary', 'section'], ['learnings', 'Learnings', 'section'], ['briefs', 'Next briefs', 'section'],
     ['business', 'Business', 'section'], ['sales', 'Sales', 'section'], ['journey', 'Customer journey', 'section'],
     ['paid', 'Paid media', 'section'], ['organic', 'Organic social', 'section'], ['email', 'Email', 'section'],
     ['alerts', 'Alerts', 'section'], ['clarity', 'Clarity', 'section'], ['manual', 'Manual data', 'section'], ['feedback', 'Feedback', 'section'],

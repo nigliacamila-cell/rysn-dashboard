@@ -104,7 +104,7 @@
   document.querySelectorAll('[data-goto]').forEach((b) => b.addEventListener('click', () => { show(b.dataset.goto); document.querySelectorAll('.ry-main').forEach((m) => m.scrollIntoView({block: 'start'})); }));
   const start = (location.hash || '').slice(1);
   window.RYNAV = {show};
-  if (['start', 'overview', 'weekly', 'learnings', 'briefs', 'business', 'sales', 'journey', 'paid', 'organic', 'email', 'alerts', 'clarity', 'manual', 'feedback', 'layout'].includes(start)) show(start);
+  if (['start', 'where', 'overview', 'weekly', 'learnings', 'briefs', 'business', 'sales', 'journey', 'paid', 'organic', 'email', 'alerts', 'clarity', 'manual', 'feedback', 'layout'].includes(start)) show(start);
   let hiddenBeforePrint = [];
   window.addEventListener('beforeprint', () => { hiddenBeforePrint = [...document.querySelectorAll('.ry-sec[hidden]')]; hiddenBeforePrint.forEach((s) => { s.hidden = false; }); });
   window.addEventListener('afterprint', () => { hiddenBeforePrint.forEach((s) => { s.hidden = true; }); hiddenBeforePrint = []; });
