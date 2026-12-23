@@ -2,6 +2,7 @@
 <meta name="dash-form" content="dashboard">
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="pm.css">
+<link rel="stylesheet" href="feedback.css">
 <div class="ry" id="ry">
   <nav class="ry-side" aria-label="Sections">
     <div class="ry-brand"><img src="/_blob/85ea937097926e35bbc65ac418b299df" alt="RYSN" width="64" height="64"></div>
@@ -22,6 +23,8 @@
     <button class="ry-nav" data-nav="alerts"><svg class="i" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Alerts</button>
     <button class="ry-nav" data-nav="clarity" hidden><svg class="i" viewBox="0 0 24 24"><path d="M5 4l13 6.5-5.5 1.8L10.7 18z"/></svg>Clarity</button>
     <button class="ry-nav" data-nav="manual"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg>Manual data</button>
+    <div class="ry-group">Working together</div>
+    <button class="ry-nav" data-nav="feedback"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H11l-4 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg>Feedback</button>
     <button class="ry-nav ry-nav-custom" data-nav="layout"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Customize</button>
     <div class="ry-side-foot">Read-only view of Shopify, Meta, ChatGPT Ads (Windsor) and Klaviyo. Times in Pacific time.</div>
   </nav>
@@ -963,6 +966,24 @@
       </div>
     </section>
 
+    <!-- FEEDBACK -->
+    <section class="ry-sec" id="feedback" hidden>
+      <div class="ry-head"><h2>Feedback</h2><p>How is it going so far? Every question is optional, so answer the ones that speak to you.</p></div>
+      <div class="fb-wrap">
+        <form id="fb-form">
+          <p class="ry-note">Only Camila will read this. I won't share anything outside the team unless you say yes.</p>
+          <div class="ry-panel"><label class="fb-q"><span class="fb-t">Your name</span><input class="ry-in" name="name" maxlength="80" autocomplete="name"></label></div>
+          <div id="fb-fields"></div>
+          <p class="ry-err" id="fb-unsaved" role="alert" hidden></p>
+          <div class="fb-send"><button class="ry-btn" type="submit">Send feedback</button><span class="ry-lab">You can stop and come back: this browser keeps your draft.</span></div>
+        </form>
+        <div class="ry-panel fb-done" id="fb-done" role="status" hidden><h3>Thank you, it's been sent</h3><p>Every answer helps make this work better for RYSN.</p><button class="ry-btn ghost" id="fb-again" type="button">Send more feedback</button></div>
+        <div class="fb-team"><span>For Camila</span><button class="ry-btn ghost sm" id="fb-open" type="button">See answers</button></div>
+        <p class="ry-err" id="fb-read-err" role="alert" hidden></p>
+        <div id="fb-list" hidden></div>
+      </div>
+    </section>
+
     <!-- LAYOUT -->
     <section class="ry-sec" id="layout" hidden>
       <div class="ry-head"><h2>Customize</h2><p>Hide what you don't use yet. Nothing is deleted: show it again here whenever you want.</p></div>
@@ -986,3 +1007,4 @@
 <script src="app5.js"></script>
 <script src="pm.js"></script>
 <script src="app6.js"></script>
+<script src="feedback.js"></script>
