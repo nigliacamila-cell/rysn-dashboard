@@ -16,6 +16,7 @@ Una tarea programada de Claude corre todos los días a la 1:05 AM Pacific. Lee M
 - `api/ds.js`: trae los datos de Shopify, Meta, Klaviyo y Windsor (ChatGPT Ads) con tus tokens. Guarda una copia en Supabase unos minutos para no pegarle de más a las plataformas.
 - `api/store.js`: lo que se carga a mano (clasificaciones, costos, conceptos, cambios, alertas, resúmenes) vive en Supabase.
 - `api/feedback.js` y `public/page/feedback.js`: el formulario de Feedback. Cualquiera que abre el dashboard puede mandar respuestas; leerlas o borrarlas pide `EDIT_KEY`. Las preguntas están al principio de `feedback.js`.
+- `lib/where.js`: los textos de la sección "Where we're at". Se editan ahí. Salen por `api/where.js`, que pide `VIEW_KEY`; no pasarlos a `public/`, que se puede leer sin contraseña.
 - Los tokens van **solo** en las variables de entorno de Vercel. Nunca en el código.
 
 ## Puesta en marcha (una sola vez)
