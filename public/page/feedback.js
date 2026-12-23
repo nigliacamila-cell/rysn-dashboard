@@ -42,7 +42,6 @@
       {id: 'nps', type: 'nps', q: 'How likely are you to recommend working with me?', ends: ['Not likely', 'Very likely']},
       {id: 'share', type: 'one', q: 'May I share your words as a testimonial?', options: ['Yes, with my name and brand', 'Yes, without my name', 'Ask me first', 'No, keep them private']},
       {id: 'credit', type: 'short', q: 'If yes, how should I credit you?', placeholder: 'e.g. name, role, brand'},
-      {id: 'video', type: 'one', q: 'Would you record a short video (under a minute) about it?', options: ['Yes', 'Maybe later', 'No']},
     ]},
   ];
 
