@@ -150,7 +150,7 @@
   async function load() {
     msg.hidden = true;
     if (!localStorage.getItem('rysn_edit_key')) {
-      const k = prompt('Edit password (only the team can read the answers):'); if (!k) return;
+      const k = prompt('Edit password (to read the answers):'); if (!k) return;
       localStorage.setItem('rysn_edit_key', k);
     }
     try {
