@@ -24,6 +24,11 @@
       {id: 'improve', type: 'long', q: 'What is one thing I could do better?'},
       {id: 'unsaid', type: 'long', q: 'Is there anything you\'ve wanted to ask or tell me and haven\'t yet?'},
     ]},
+    {title: 'This dashboard', items: [
+      {id: 'dash_use', type: 'one', q: 'How often do you open this dashboard?', options: ['Every week', 'A few times a month', 'Rarely', 'Not yet']},
+      {id: 'dash_for', type: 'long', q: 'What do you use it for? If you don\'t use it much, what gets in the way?'},
+      {id: 'dash_wish', type: 'long', q: 'What would you add or change to make it more useful for you?'},
+    ]},
     {title: 'Working with Delfi', note: 'About the design and the ads made for RYSN.', items: [
       {id: 'delfi', type: 'rate', q: 'How is the creative work going?', ends: ['Needs work', 'Excellent'], na: true, rows: [
         ['d_brand', 'The ads look and feel like RYSN'], ['d_ideas', 'The ideas feel fresh'],
