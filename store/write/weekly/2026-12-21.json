@@ -1,0 +1,101 @@
+{
+ "week_start": "2026-12-21",
+ "week_end": "2026-12-27",
+ "written_at": "2026-12-28T09:39:03.736Z",
+ "stage": "Launch · week 6",
+ "headline": "Moisture still leads; three new headlines fall below average. No orders in Christmas week",
+ "tested": [
+  "Four ChatGPT headlines against Moisture, our control, for a second week.",
+  "Meta moved from the Moisture image to a reel on Dec 23."
+ ],
+ "learned": [
+  "Moisture leads: 2.65% since Dec 15 vs 1.61% for ChatGPT overall.",
+  "Below average: Skin changes 1.31%, Body biology 1.03%, Connected skin 0.96%.",
+  "Moisturizer stopped: 1.90% on 422 impressions, too early to call."
+ ],
+ "revenue": 0,
+ "orders": 0,
+ "kpis": [
+  {
+   "label": "Orders",
+   "value": "0",
+   "delta": "-2",
+   "good": null,
+   "target": "",
+   "progress": 0
+  },
+  {
+   "label": "Revenue",
+   "value": "$0",
+   "delta": "-$252",
+   "good": null,
+   "target": "",
+   "progress": 0
+  },
+  {
+   "label": "New customers",
+   "value": "0",
+   "delta": "+0",
+   "good": null,
+   "target": "",
+   "progress": 0
+  },
+  {
+   "label": "Subscription orders",
+   "value": "0",
+   "delta": "-1",
+   "good": null,
+   "target": "",
+   "progress": 0
+  },
+  {
+   "label": "Reviews",
+   "value": "3",
+   "delta": "+0",
+   "good": null,
+   "target": "",
+   "progress": 0
+  },
+  {
+   "label": "Cost per new customer",
+   "value": "n/a",
+   "delta": "",
+   "good": null,
+   "target": "",
+   "progress": 0
+  },
+  {
+   "label": "Ad spend",
+   "value": "$428",
+   "delta": "+$1",
+   "good": null,
+   "target": "$230 a week",
+   "progress": 1.86
+  },
+  {
+   "label": "Page views",
+   "value": "92",
+   "delta": "-43",
+   "good": null,
+   "target": "",
+   "progress": 0
+  }
+ ],
+ "wins": [
+  "Moisture holds its lead after 1,961 impressions: 2.65% click rate.",
+  "Three of four new headlines now have enough data to read.",
+  "4 adds to cart and 4 checkouts started, internal visits included."
+ ],
+ "watch": [
+  "0 orders this week, after 2 a week for four weeks.",
+  "Meta has spent $0 since Dec 24; the reel has 36 impressions.",
+  "ChatGPT spent $4 across Friday and Saturday, then $95 on Sunday."
+ ],
+ "next": [
+  "Get Moisturizer stopped to 1,000 impressions; it has 422.",
+  "Decide whether Body biology (1.03%) and Connected skin (0.96%) stop.",
+  "Check why Meta has spent $0 since Dec 24."
+ ],
+ "tracking": "ChatGPT sales report back; orders still carry no UTMs.",
+ "email_text": "Hi Rosalyn,\n\nWeek 6 since launch: we're still building our baseline.\n\nWhat we tested\n- ChatGPT: the four new headlines (Moisturizer stopped, Skin changes, Body biology, Connected skin) kept running against Moisture, our control.\n- Meta: on Dec 23 we switched from the Moisture image ad to a reel on the same idea. It has only 36 impressions so far.\n\nWhat we learned\n- Moisture is still the strongest ChatGPT ad: 2.65% click rate since Dec 15, on 1,961 impressions, vs 1.61% for ChatGPT overall. This week it was 2.17%, down from 3.33%.\n- Three new headlines now have enough impressions to read, and all are below the ChatGPT average: Skin changes 1.31%, Body biology 1.03%, Connected skin 0.96%. Skin changes looked promising in my first read, but it slowed down with more data.\n- Moisturizer stopped is at 1.90% on 422 impressions, so it's too early to call.\n\nWhat happened\n- 0 orders: 0 new customers, 0 returning, 0 tests. 0 subscription orders.\n- 0 new reviews (3 in total) and 1 new email subscriber.\n- Ad spend $428 (ChatGPT $366, Meta $62). With no new customers there is no cost per new customer to report, and total return was 0x.\n\nHow it compares\n- We had 2 orders in each of the four weeks before this one. This is the first week without an order since launch week (Nov 18 to 22), and it was Christmas week. One week is too early to call a trend.\n- Page views were 92, down from 135. Ad spend was about the same ($428 vs $426).\n- One correction to last week: the Dec 17 order is now logged as someone we already knew, so week 5 had 0 new customers, not 1.\n\nWhat we're doing next\n- Keep Moisture as the control and get Moisturizer stopped to 1,000 impressions.\n- Decide whether Body biology and Connected skin should stop, and use the science as the second message.\n- Check why Meta has not spent since Dec 24, so the reel gets a fair test.\n\nTracking: ChatGPT sales report back; orders still carry no UTMs.\n\nCamila"
+}
